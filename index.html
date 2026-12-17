@@ -631,16 +631,11 @@
                     </svg>
                   </div>
                   <h3 class="text-base font-semibold text-[#fafafa]">Email</h3>
-                  <p id="contactEmailDisplay" class="mt-1 text-xs text-light-gray break-all">avdem.esp@gmail.com</p>
+                  <a id="contactEmailDisplay" href="mailto:avdem.esp@gmail.com" class="mt-1 text-xs text-light-gray hover:text-gold transition break-all block">avdem.esp@gmail.com</a>
                 </div>
-                <div class="flex flex-wrap gap-2">
-                  <a id="contactMailtoBtn" href="mailto:avdem.esp@gmail.com"
-                     class="flex-1 text-center px-3 py-2 rounded-xl bg-gradient-to-r from-gold to-gold-deep text-obsidian text-xs font-semibold hover:opacity-95 transition"
-                     data-i18n="contact.writeEmail"></a>
-                  <button type="button"
-                     class="copy-email-btn px-3 py-2 rounded-xl bg-onyx border border-jet text-xs font-medium text-[#fafafa] hover:border-gold hover:text-gold transition"
-                     data-i18n="contact.copyBtn"></button>
-                </div>
+                <button type="button"
+                   class="copy-email-btn w-full text-center px-3 py-2 rounded-xl bg-gradient-to-r from-gold to-gold-deep text-obsidian text-xs font-semibold hover:opacity-95 transition"
+                   data-i18n="contact.copyEmailBtn"></button>
               </div>
 
               <!-- Telegram Card -->
@@ -677,7 +672,7 @@
             </div>
 
             <!-- Work & Collaboration Details Card -->
-            <div class="vcard-tile rounded-2xl p-6 mb-6">
+            <div class="vcard-tile rounded-2xl p-6">
               <h3 class="text-lg font-semibold text-[#fafafa] mb-4" data-i18n="contact.detailsTitle"></h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs sm:text-sm font-body">
                 <div>
@@ -696,29 +691,6 @@
                   <p class="text-[11px] uppercase tracking-wider text-gold font-semibold" data-i18n="contact.legalLabel"></p>
                   <p class="mt-1 text-light-gray" data-i18n="contact.legalVal"></p>
                 </div>
-              </div>
-            </div>
-
-            <!-- Quick Copyable Direct Links for Sharing -->
-            <div class="vcard-tile rounded-2xl p-6">
-              <h3 class="text-base font-semibold text-[#fafafa] mb-1.5" data-i18n="contact.shareTitle"></h3>
-              <p class="text-xs text-muted-gray mb-4" data-i18n="contact.shareDesc"></p>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <button type="button" data-copy-link="https://dementev-datadev.github.io/?lang=ru"
-                        class="copy-share-btn flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] hover:border-gold hover:text-gold transition">
-                  <span class="truncate">dementev-datadev.github.io/?lang=ru</span>
-                  <span class="text-gold font-semibold shrink-0">RU</span>
-                </button>
-                <button type="button" data-copy-link="https://dementev-datadev.github.io/?lang=en"
-                        class="copy-share-btn flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] hover:border-gold hover:text-gold transition">
-                  <span class="truncate">dementev-datadev.github.io/?lang=en</span>
-                  <span class="text-gold font-semibold shrink-0">EN</span>
-                </button>
-                <button type="button" data-copy-link="https://dementev-datadev.github.io/?lang=es"
-                        class="copy-share-btn flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] hover:border-gold hover:text-gold transition">
-                  <span class="truncate">dementev-datadev.github.io/?lang=es</span>
-                  <span class="text-gold font-semibold shrink-0">ES</span>
-                </button>
               </div>
             </div>
           </article>
@@ -750,7 +722,6 @@
         <div>
           <h4 id="modalAuthorName" class="text-base sm:text-lg font-semibold text-[#fafafa]"></h4>
           <p id="modalAuthorRole" class="text-xs text-gold mt-0.5"></p>
-          <p id="modalDate" class="text-[11px] text-muted-gray mt-0.5"></p>
         </div>
       </div>
       <p id="modalQuote" class="text-sm text-light-gray font-body leading-relaxed"></p>
@@ -800,7 +771,6 @@
       ru: {
         metaTitle: 'Андрей Дементьев — Lead Data Analyst, BI Architect & Mentor',
         copiedToast: 'Email скопирован!',
-        linkCopiedToast: 'Ссылка скопирована!',
         nav: {
           about: 'Обо мне',
           resume: 'Резюме',
@@ -842,7 +812,6 @@
               initials: 'АК',
               name: 'Алексей Крылов',
               role: 'Head of Data Engineering · FinTech (ЕС)',
-              date: 'Октябрь 2025',
               short: 'Андрей выстроил архитектуру нашего DWH на Data Vault и навёл порядок в S2T-документации. Команда быстро переняла стандарты и сократила время вывода витрин в продакшн.',
               full: 'Андрей подключился к нашему проекту на этапе переработки аналитической платформы. Он спроектировал архитектуру DWH по методологии Data Vault, подготовил понятные ADR и S2T-спецификации и помог настроить процесс приёмки UAT. Благодаря его системному подходу мы сократили время вывода новых витрин в продакшн и избавились от расхождений в отчётности.'
             },
@@ -850,7 +819,6 @@
               initials: 'ER',
               name: 'Elena Ruiz',
               role: 'BI Product Owner · Страхование (Испания)',
-              date: 'Июль 2025',
               short: 'Редкое сочетание глубокой технической экспертизы и умения говорить на языке бизнеса. Дашборды в Tableau и новая система KPI стали опорой для руководства.',
               full: 'Работать с Андреем было максимально комфортно: он глубоко понимает специфику страхового бизнеса и умеет переводить сложные запросы стейкхолдеров в чёткие технические требования. Созданные витрины и дашборды в Tableau сделали ключевые метрики прозрачными для руководства, а вся документация была передана в идеальном порядке.'
             },
@@ -858,7 +826,6 @@
               initials: 'МС',
               name: 'Мария Соколова',
               role: 'Middle Data Analyst · Менторство 1-на-1',
-              date: 'Апрель 2025',
               short: 'За 4 месяца менторства закрыла пробелы по моделированию DWH, SQL и системному анализу. Уверенно прошла техническое интервью и получила оффер в международную компанию.',
               full: 'Пришла к Андрею с опытом базовой аналитики и целью вырасти до уровня Middle. Мы разобрали проектирование витрин (Star Schema, Data Vault), сложные SQL-задачи и правила оформления S2T. Андрей объясняет структурно и без воды, всегда даёт честную обратную связь по учебным кейсам. Через 4 месяца я получила оффер в европейскую продуктовую компанию.'
             },
@@ -866,9 +833,8 @@
               initials: 'ДВ',
               name: 'Дмитрий Волков',
               role: 'System & BI Analyst · Выпускник курса',
-              date: 'Январь 2025',
               short: 'Один из лучших преподавателей: реальные примеры из enterprise-проектов, разбор ошибок и понятные шаблоны артефактов, которые сразу применяешь в работе.',
-              full: 'Учился у Андрея на курсе по системному и BI-анализу. Больше всего ценю практическую направленность: вместо сухой теории мы разбирали реальные кейсы из телекома и банков, строили BPMN-семы и проектировали потоки данных. Шаблонами документации и подходами к сбору требований я до сих пор пользуюсь на своих проектах.'
+              full: 'Учился у Андрея на курсе по системному и BI-анализу. Больше всего ценю практическую направленность: вместо сухой теории мы разбирали реальные кейсы из телекома и банков, строили BPMN-схемы и проектировали потоки данных. Шаблонами документации и подходами к сбору требований я до сих пор пользуюсь на своих проектах.'
             }
           ]
         },
@@ -888,42 +854,32 @@
           langRuName: 'Русский',
           langRuLevel: 'Родной',
           langEnName: 'Английский',
-          langEnLevel: 'B2+ (Рабочий / Деловой)',
+          langEnLevel: 'Профессиональный',
           langEsName: 'Испанский',
-          langEsLevel: 'Рабочий / Деловой',
+          langEsLevel: 'Уверенный разговорный',
           experience: [
             {
-              role: 'Lead BI Analyst / Lead Data Analyst — Лансофт',
+              role: 'Lead BI Analyst / Lead Data Analyst — Enterprise IT Consulting (NDA)',
               period: 'Сентябрь 2022 — настоящее время',
               desc: 'Участие в проектах от presale до UAT в роли архитектора и ведущего аналитика данных. Проектирование DWH (Data Vault), аналитических и оперативных витрин, ETL-процессов и алгоритмов управления данными. Подготовка POC, VnS, ADR, S2T, SRS; организация релизов, управление data-командой, ресурсный менеджмент, адаптация и обучение сотрудников. Стек: Airflow, PostgreSQL, Greenplum, Tableau, Enterprise Architect.'
             },
             {
-              role: 'Senior BI Analyst / Senior Data Analyst — EPAM Kazakhstan',
-              period: 'Декабрь 2021 — Сентябрь 2022',
-              desc: 'Проектирование Data Lake и исследование данных клиента: User Stories, Data Flow Diagrams, S2T-документация, очистка, проверка качества данных и подготовка датасетов для команды Data Science. Стек: Azure Data Lake Gen2, Azure Data Factory, Azure Databricks, Python, Scala, Terraform, CI/CD.'
+              role: 'Senior BI / Data Analyst — EPAM Systems (Global IT Consulting)',
+              period: 'Ноябрь 2019 — Сентябрь 2022',
+              desc: 'Проектирование Data Lake и корпоративных DWH (Data Vault, Star Schema), разработка ETL/ELT-процессов, Data Flow Diagrams и документации (BRD, SRS, S2T, ADR). Очистка и контроль качества данных, алгоритмы datafix, подготовка датасетов для Data Science, онбординг и менторство аналитиков. Стек: Azure Data Lake Gen2, Azure Data Factory, Databricks, Python, Scala, PostgreSQL, Tableau, Terraform.'
             },
             {
-              role: 'BI Analyst / Data Analyst — EPAM Systems',
-              period: 'Ноябрь 2019 — Декабрь 2021',
-              desc: 'Проектирование ER-моделей DWH (Data Vault) и витрин данных (Star Schema), разработка ELT-процессов, сбор и формализация требований (BRD, SRS, S2T, ADR), алгоритмы datafix, онбординг и менторство аналитиков. Стек: PostgreSQL, Tableau, Enterprise Architect.'
+              role: 'System Analyst / Software Engineer — EPAM Systems (Global IT Consulting)',
+              period: 'Июль 2017 — Ноябрь 2019',
+              desc: 'Организация сбора и согласования требований (VnS, BRD, SRS, UI-прототипы), моделирование процессов в BPMN и UML, проведение UAT и ведение команды в роли Scrum Master. Проектирование и разработка OLTP, backend/frontend-модулей и workflow в IBM BPM. Стек: Oracle, IBM BPM, Jira.'
             },
             {
-              role: 'System Analyst — EPAM Systems',
-              period: 'Октябрь 2018 — Ноябрь 2019',
-              desc: 'Организация сбора, анализа и согласования требований, подготовка VnS, BRD, SRS и UI-прототипов, моделирование процессов в BPMN и UML, проведение UAT, ведение команды в роли Scrum Master и планирование спринтов. Стек: Oracle, IBM BPM, Jira.'
-            },
-            {
-              role: 'Software Engineer — EPAM Systems',
-              period: 'Июль 2017 — Октябрь 2018',
-              desc: 'Проектирование и разработка OLTP, backend и frontend, реализация workflow в IBM BPM (BPMN), архитектурное консультирование бизнес-аналитиков. Стек: Oracle, Delphi, IBM BPM.'
-            },
-            {
-              role: 'Менеджер по развитию систем / Старший инженер — МегаФон',
+              role: 'Менеджер по развитию систем / Старший инженер — Tier-1 Telecom Operator',
               period: '2014 — 2017',
               desc: 'Координация проектов от сбора требований до ввода в эксплуатацию, формирование команды, контроль сроков и качества поставок, управленческая отчётность и автоматизация бизнес-процессов. Стек: Oracle, RabbitMQ, Jira.'
             },
             {
-              role: 'Инженер-программист — ООО Тариффер, КБ Солидарность, СамГТУ',
+              role: 'Инженер-программист — Banking & Telecom Systems',
               period: '2011 — 2014',
               desc: 'Разработка и сопровождение телеком-систем (MNP) и банковского ПО, моделирование бизнес-процессов, проектирование отчётности на MS SQL и Oracle.'
             }
@@ -977,8 +933,7 @@
         contact: {
           title: 'Контакты',
           intro: 'Выберите удобный способ связи — отвечаю оперативно в рабочие дни. Открыт к B2B-проектам, консалтингу и индивидуальному менторству.',
-          writeEmail: 'Написать',
-          copyBtn: 'Копировать',
+          copyEmailBtn: 'Скопировать email',
           openTelegram: 'Открыть Telegram',
           openWhatsapp: 'Открыть WhatsApp',
           detailsTitle: 'Условия работы и детали',
@@ -989,16 +944,13 @@
           scheduleLabel: 'График работы',
           scheduleVal: 'Понедельник – пятница, 8 часов в день (кроме официальных праздников)',
           legalLabel: 'Юридический статус',
-          legalVal: 'Autónomo в Испании · Официальные B2B-договоры и инвойсы',
-          shareTitle: 'Прямые ссылки на языковые версии сайта',
-          shareDesc: 'Нажмите на нужную версию, чтобы скопировать ссылку для отправки клиенту:'
+          legalVal: 'Autónomo в Испании · Официальные B2B-договоры и инвойсы'
         }
       },
 
       en: {
         metaTitle: 'Andrei Dementev — Lead Data Analyst, BI Architect & Mentor',
         copiedToast: 'Email copied!',
-        linkCopiedToast: 'Link copied!',
         nav: {
           about: 'About',
           resume: 'Resume',
@@ -1040,7 +992,6 @@
               initials: 'AK',
               name: 'Alexey Krylov',
               role: 'Head of Data Engineering · FinTech (EU)',
-              date: 'October 2025',
               short: 'Andrei designed our Data Vault DWH architecture and brought structure to S2T specifications. Our team quickly adopted the standards and cut time-to-production for data marts.',
               full: 'Andrei joined our analytics platform redesign and immediately elevated our engineering quality. He architected a clean Data Vault DWH, authored clear ADR and S2T documentation, and guided UAT sign-off. Thanks to his structured approach, we cut delivery time for new data marts and eliminated reporting discrepancies.'
             },
@@ -1048,7 +999,6 @@
               initials: 'ER',
               name: 'Elena Ruiz',
               role: 'BI Product Owner · Insurance (Spain)',
-              date: 'July 2025',
               short: 'A rare blend of deep technical mastery and business clarity. The Tableau dashboards and KPI framework he built became our leadership team’s daily compass.',
               full: 'Working with Andrei was effortless: he deeply understands the insurance domain and translates complex stakeholder needs into crisp technical specs. The data marts and Tableau dashboards he delivered gave our executives full visibility into key KPIs, backed by spotless documentation.'
             },
@@ -1056,7 +1006,6 @@
               initials: 'MS',
               name: 'Maria Sokolova',
               role: 'Middle Data Analyst · 1-on-1 Mentee',
-              date: 'April 2025',
               short: 'In 4 months of mentoring I closed my gaps in DWH modeling, SQL, and system analysis — and landed an offer at an international product company.',
               full: 'I started mentoring with Andrei to bridge the gap from junior to mid-level data analyst. We covered Star Schema and Data Vault modeling, advanced SQL, and S2T documentation. Andrei explains complex topics clearly and gives honest, actionable feedback. Four months later, I passed my technical interviews and accepted a European offer.'
             },
@@ -1064,7 +1013,6 @@
               initials: 'DV',
               name: 'Dmitry Volkov',
               role: 'System & BI Analyst · Course Graduate',
-              date: 'January 2025',
               short: 'One of the best instructors I have learned from: real enterprise cases, practical artifact templates, and clear frameworks you can apply on day one.',
               full: 'I took Andrei’s system and BI analysis course and loved its hands-on focus. Instead of abstract theory, we worked through real telecom and banking scenarios, built BPMN diagrams, and designed data flows. I still use his requirements and S2T templates in my daily consulting work.'
             }
@@ -1086,42 +1034,32 @@
           langRuName: 'Russian',
           langRuLevel: 'Native',
           langEnName: 'English',
-          langEnLevel: 'B2+ (Professional Working)',
+          langEnLevel: 'Professional',
           langEsName: 'Spanish',
-          langEsLevel: 'Working / Business',
+          langEsLevel: 'Conversational',
           experience: [
             {
-              role: 'Lead BI Analyst / Lead Data Analyst — Lansoft',
+              role: 'Lead BI Analyst / Lead Data Analyst — Enterprise IT Consulting (NDA)',
               period: 'Sep 2022 — Present',
               desc: 'End-to-end delivery from presale to UAT as Data Architect and Lead Data Analyst. Designed Data Vault DWH, analytical & operational data marts, ETL pipelines, and data governance algorithms. Authored POC, VnS, ADR, S2T, and SRS; managed releases, led the data team, handled resource management, onboarding, and mentoring. Stack: Airflow, PostgreSQL, Greenplum, Tableau, Enterprise Architect.'
             },
             {
-              role: 'Senior BI Analyst / Senior Data Analyst — EPAM Kazakhstan',
-              period: 'Dec 2021 — Sep 2022',
-              desc: 'Data Lake architecture and client data discovery: User Stories, Data Flow Diagrams, S2T specifications, data cleansing, quality validation, and curated datasets for Data Science teams. Stack: Azure Data Lake Gen2, Azure Data Factory, Azure Databricks, Python, Scala, Terraform, CI/CD.'
+              role: 'Senior BI / Data Analyst — EPAM Systems (Global IT Consulting)',
+              period: 'Nov 2019 — Sep 2022',
+              desc: 'Designed enterprise Data Lakes and Data Vault / Star Schema DWH models, ETL/ELT workflows, Data Flow Diagrams, and BRD/SRS/S2T/ADR specifications. Led data quality validation, datafix algorithms, curated Data Science datasets, and analyst mentoring. Stack: Azure Data Lake Gen2, Azure Data Factory, Databricks, Python, Scala, PostgreSQL, Tableau, Terraform.'
             },
             {
-              role: 'BI Analyst / Data Analyst — EPAM Systems',
-              period: 'Nov 2019 — Dec 2021',
-              desc: 'Designed Data Vault DWH ER models and Star Schema data marts, ELT workflows, requirements formalization (BRD, SRS, S2T, ADR), datafix algorithms, and team mentoring. Stack: PostgreSQL, Tableau, Enterprise Architect.'
+              role: 'System Analyst / Software Engineer — EPAM Systems (Global IT Consulting)',
+              period: 'Jul 2017 — Nov 2019',
+              desc: 'Requirements engineering (VnS, BRD, SRS, UI prototypes), BPMN & UML process modeling, UAT leadership, and Scrum Master facilitation. Designed and developed OLTP, backend/frontend modules, and IBM BPM workflows. Stack: Oracle, IBM BPM, Jira.'
             },
             {
-              role: 'System Analyst — EPAM Systems',
-              period: 'Oct 2018 — Nov 2019',
-              desc: 'Requirements engineering and alignment, VnS/BRD/SRS and UI prototypes, BPMN & UML process modeling, UAT leadership, Scrum Master facilitation, and sprint planning. Stack: Oracle, IBM BPM, Jira.'
-            },
-            {
-              role: 'Software Engineer — EPAM Systems',
-              period: 'Jul 2017 — Oct 2018',
-              desc: 'Designed and developed OLTP, backend, and frontend modules, implemented IBM BPM (BPMN) workflows, and advised business analysts on architecture. Stack: Oracle, Delphi, IBM BPM.'
-            },
-            {
-              role: 'Systems Development & Operations Manager / Senior Engineer — MegaFon',
+              role: 'Systems Development Manager / Senior Engineer — Tier-1 Telecom Operator',
               period: '2014 — 2017',
               desc: 'Coordinated end-to-end IT projects from requirements to production rollout, assembled teams, managed delivery quality, executive reporting, and process automation. Stack: Oracle, RabbitMQ, Jira.'
             },
             {
-              role: 'Software Engineer — Tariffer, Solidarity Bank, SamGTU',
+              role: 'Software Engineer — Banking & Telecom Systems',
               period: '2011 — 2014',
               desc: 'Developed telecom (MNP) and banking software, modeled business processes, and built MS SQL and Oracle reporting solutions.'
             }
@@ -1175,8 +1113,7 @@
         contact: {
           title: 'Contact',
           intro: 'Choose your preferred channel below — I respond promptly on business days. Open to B2B consulting projects and 1-on-1 mentoring.',
-          writeEmail: 'Write Email',
-          copyBtn: 'Copy',
+          copyEmailBtn: 'Copy Email',
           openTelegram: 'Open Telegram',
           openWhatsapp: 'Open WhatsApp',
           detailsTitle: 'Work & Collaboration Details',
@@ -1187,16 +1124,13 @@
           scheduleLabel: 'Schedule',
           scheduleVal: 'Monday – Friday, 8 hours/day (excluding public holidays)',
           legalLabel: 'Legal Status',
-          legalVal: 'Autónomo in Spain · Official B2B contracts & invoices',
-          shareTitle: 'Direct Links by Language',
-          shareDesc: 'Click any version to copy the direct URL for sharing:'
+          legalVal: 'Autónomo in Spain · Official B2B contracts & invoices'
         }
       },
 
       es: {
         metaTitle: 'Andrei Dementev — Lead Data Analyst, Arquitecto BI y Mentor',
         copiedToast: '¡Correo copiado!',
-        linkCopiedToast: '¡Enlace copiado!',
         nav: {
           about: 'Sobre mí',
           resume: 'Currículum',
@@ -1238,7 +1172,6 @@
               initials: 'AK',
               name: 'Alexey Krylov',
               role: 'Head of Data Engineering · FinTech (UE)',
-              date: 'Octubre 2025',
               short: 'Andrei diseñó nuestra arquitectura DWH con Data Vault y ordenó la documentación S2T. El equipo adoptó los estándares rápidamente y redujo el tiempo de entrega.',
               full: 'Andrei se incorporó al rediseño de nuestra plataforma analítica y elevó de inmediato la calidad técnica. Diseñó un DWH en Data Vault, redactó especificaciones ADR y S2T muy claras y lideró las pruebas UAT. Gracias a su método, redujimos los plazos de entrega y eliminamos discrepancias en los reportes.'
             },
@@ -1246,7 +1179,6 @@
               initials: 'ER',
               name: 'Elena Ruiz',
               role: 'BI Product Owner · Seguros (España)',
-              date: 'Julio 2025',
               short: 'Una combinación poco común de dominio técnico y visión de negocio. Los dashboards en Tableau y el sistema de KPI son hoy la base para dirección.',
               full: 'Trabajar con Andrei fue muy fluido: conoce en profundidad el sector asegurador y traduce necesidades complejas de negocio en requisitos técnicos precisos. Los data marts y paneles en Tableau dieron a dirección total visibilidad sobre los KPIs clave, con documentación impecable.'
             },
@@ -1254,7 +1186,6 @@
               initials: 'MS',
               name: 'Maria Sokolova',
               role: 'Middle Data Analyst · Mentoría 1 a 1',
-              date: 'Abril 2025',
               short: 'En 4 meses de mentoría cubrí mis lagunas en modelado DWH, SQL y análisis de sistemas, logrando una oferta en una empresa internacional de producto.',
               full: 'Empecé la mentoría con Andrei para dar el salto de Junior a Middle Data Analyst. Trabajamos modelado Star Schema y Data Vault, SQL avanzado y documentación S2T. Andrei explica con mucha claridad y ofrece feedback honesto. Cuatro meses después superé las entrevistas técnicas y recibí una oferta europea.'
             },
@@ -1262,7 +1193,6 @@
               initials: 'DV',
               name: 'Dmitry Volkov',
               role: 'System & BI Analyst · Alumno del curso',
-              date: 'Enero 2025',
               short: 'Uno de los mejores profesores: casos reales de proyectos enterprise, plantillas prácticas y enfoques claros aplicables desde el primer día.',
               full: 'Cursé la formación de análisis de sistemas y BI con Andrei y destaco su enfoque práctico. En lugar de teoría abstracta, analizamos casos reales de telecomunicaciones y banca, creamos diagramas BPMN y diseñamos flujos de datos. Sigo usando sus plantillas en mis proyectos actuales.'
             }
@@ -1284,42 +1214,32 @@
           langRuName: 'Ruso',
           langRuLevel: 'Nativo',
           langEnName: 'Inglés',
-          langEnLevel: 'B2+ (Profesional)',
+          langEnLevel: 'Profesional',
           langEsName: 'Español',
-          langEsLevel: 'Profesional / Negocios',
+          langEsLevel: 'Conversacional',
           experience: [
             {
-              role: 'Lead BI Analyst / Lead Data Analyst — Lansoft',
+              role: 'Lead BI Analyst / Lead Data Analyst — Enterprise IT Consulting (NDA)',
               period: 'Sep 2022 — Actualidad',
               desc: 'Participación de preventa a UAT como Arquitecto y Lead Data Analyst. Diseño de DWH (Data Vault), data marts analíticos y operativos, procesos ETL y gobierno de datos. Elaboración de POC, VnS, ADR, S2T y SRS; gestión de entregas, liderazgo del equipo de datos, gestión de recursos, onboarding y mentoría. Stack: Airflow, PostgreSQL, Greenplum, Tableau, Enterprise Architect.'
             },
             {
-              role: 'Senior BI Analyst / Senior Data Analyst — EPAM Kazakhstan',
-              period: 'Dic 2021 — Sep 2022',
-              desc: 'Arquitectura de Data Lake y descubrimiento de datos del cliente: User Stories, Data Flow Diagrams, S2T, limpieza, control de calidad y preparación de datasets para Data Science. Stack: Azure Data Lake Gen2, Azure Data Factory, Azure Databricks, Python, Scala, Terraform, CI/CD.'
+              role: 'Senior BI / Data Analyst — EPAM Systems (Global IT Consulting)',
+              period: 'Nov 2019 — Sep 2022',
+              desc: 'Diseño de Data Lakes y modelos DWH (Data Vault, Star Schema), flujos ETL/ELT, Data Flow Diagrams y documentación BRD, SRS, S2T y ADR. Control de calidad de datos, algoritmos datafix, preparación de datasets para Data Science y mentoría del equipo. Stack: Azure Data Lake Gen2, Azure Data Factory, Databricks, Python, Scala, PostgreSQL, Tableau, Terraform.'
             },
             {
-              role: 'BI Analyst / Data Analyst — EPAM Systems',
-              period: 'Nov 2019 — Dic 2021',
-              desc: 'Diseño de modelos ER para DWH (Data Vault) y data marts (Star Schema), procesos ELT, formalización de requisitos (BRD, SRS, S2T, ADR), algoritmos datafix y mentoría del equipo. Stack: PostgreSQL, Tableau, Enterprise Architect.'
+              role: 'System Analyst / Software Engineer — EPAM Systems (Global IT Consulting)',
+              period: 'Jul 2017 — Nov 2019',
+              desc: 'Ingeniería y validación de requisitos (VnS, BRD, SRS, prototipos UI), modelado BPMN y UML, liderazgo UAT y rol de Scrum Master. Diseño y desarrollo OLTP, módulos backend/frontend y flujos en IBM BPM. Stack: Oracle, IBM BPM, Jira.'
             },
             {
-              role: 'System Analyst — EPAM Systems',
-              period: 'Oct 2018 — Nov 2019',
-              desc: 'Ingeniería y validación de requisitos, VnS/BRD/SRS y prototipos UI, modelado de procesos BPMN y UML, liderazgo UAT, rol de Scrum Master y planificación de sprints. Stack: Oracle, IBM BPM, Jira.'
-            },
-            {
-              role: 'Software Engineer — EPAM Systems',
-              period: 'Jul 2017 — Oct 2018',
-              desc: 'Diseño y desarrollo OLTP, backend y frontend, flujos de trabajo en IBM BPM (BPMN) y asesoría de arquitectura a analistas de negocio. Stack: Oracle, Delphi, IBM BPM.'
-            },
-            {
-              role: 'Systems Development & Operations Manager / Senior Engineer — MegaFon',
+              role: 'Systems Development Manager / Senior Engineer — Tier-1 Telecom Operator',
               period: '2014 — 2017',
               desc: 'Coordinación de proyectos de principio a fin, formación de equipos, control de calidad y plazos, reporting ejecutivo y automatización de procesos. Stack: Oracle, RabbitMQ, Jira.'
             },
             {
-              role: 'Software Engineer — Tariffer, Solidarity Bank, SamGTU',
+              role: 'Software Engineer — Banking & Telecom Systems',
               period: '2011 — 2014',
               desc: 'Desarrollo de software de telecomunicaciones (MNP) y banca, modelado de procesos de negocio y reporting en MS SQL y Oracle.'
             }
@@ -1373,8 +1293,7 @@
         contact: {
           title: 'Contacto',
           intro: 'Elige el canal que prefieras: respondo con rapidez en días laborables. Disponible para consultoría B2B y mentoría individual.',
-          writeEmail: 'Enviar correo',
-          copyBtn: 'Copiar',
+          copyEmailBtn: 'Copiar correo',
           openTelegram: 'Abrir Telegram',
           openWhatsapp: 'Abrir WhatsApp',
           detailsTitle: 'Detalles de Colaboración',
@@ -1385,9 +1304,7 @@
           scheduleLabel: 'Horario',
           scheduleVal: 'Lunes a viernes, 8 horas/día (excluyendo festivos oficiales)',
           legalLabel: 'Estado Fiscal',
-          legalVal: 'Autónomo en España · Contratos y facturas B2B oficiales',
-          shareTitle: 'Enlaces Directos por Idioma',
-          shareDesc: 'Haz clic en cualquier versión para copiar el enlace directo:'
+          legalVal: 'Autónomo en España · Contratos y facturas B2B oficiales'
         }
       }
     };
@@ -1455,8 +1372,6 @@
       document.getElementById('modalAvatar').textContent = item.initials;
       document.getElementById('modalAuthorName').textContent = item.name;
       document.getElementById('modalAuthorRole').textContent = item.role;
-      const dateEl = document.getElementById('modalDate');
-      if (dateEl) dateEl.textContent = item.date || '';
       document.getElementById('modalQuote').textContent = item.full;
       modal.classList.remove('hidden');
     }
@@ -1604,7 +1519,7 @@
       setHrefAndText('iconTelegram', SITE_CONFIG.telegramUrl);
       setHrefAndText('iconWhatsapp', SITE_CONFIG.whatsappUrl);
 
-      setHrefAndText('contactMailtoBtn', mailto);
+      setHrefAndText('contactEmailDisplay', mailto, SITE_CONFIG.email);
       setHrefAndText('contactTelegramBtn', SITE_CONFIG.telegramUrl);
       setHrefAndText('contactWhatsappBtn', SITE_CONFIG.whatsappUrl);
 
@@ -1612,7 +1527,6 @@
         const el = document.getElementById(id);
         if (el) el.textContent = text;
       };
-      setText('contactEmailDisplay', SITE_CONFIG.email);
       setText('contactTelegramDisplay', SITE_CONFIG.telegramHandle);
       setText('contactWhatsappDisplay', SITE_CONFIG.whatsappDisplay);
     }
@@ -1741,14 +1655,6 @@
       // Copy Email buttons
       document.querySelectorAll('.copy-email-btn').forEach((btn) => {
         btn.addEventListener('click', copyEmailToClipboard);
-      });
-
-      // Copy Share Link buttons
-      document.querySelectorAll('.copy-share-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const link = btn.getAttribute('data-copy-link');
-          if (link) copyTextToClipboard(link, TRANSLATIONS[currentLang].linkCopiedToast);
-        });
       });
 
       // Modal close listeners
