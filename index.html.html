@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Андрей Дементьев — Lead Data Analyst, BI Architect & Mentor</title>
+  <meta name="description" content="Lead Data Analyst, BI Architect, B2B Data Consultant & Mentor operating as Autónomo in Spain. Serving Spain, EU & International clients in RU, EN, ES." />
+
+  <!-- Google Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'Inter', 'sans-serif'],
+            body: ['Inter', 'Poppins', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#121212',
+            eerie: '#1e1e1f',
+            onyx: '#2b2b2c',
+            jet: '#383838',
+            gold: '#ffdb70',
+            'gold-deep': '#f5b942',
+            'light-gray': '#d6d6d6',
+            'muted-gray': '#9f9f9f',
+          },
+          borderRadius: {
+            'card': '20px',
+          },
+          boxShadow: {
+            'vcard': '0 24px 80px rgba(0, 0, 0, 0.45)',
+            'tile': '-4px 8px 24px rgba(0, 0, 0, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #121212;
+      color: #fafafa;
+    }
+
+    body {
+      background-color: #121212;
+      color: #fafafa;
+      font-family: 'Poppins', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .vcard-tile {
+      position: relative;
+      background: linear-gradient(135deg, rgba(64, 64, 64, 0.55) 0%, rgba(32, 32, 34, 0.65) 100%);
+      border: 1px solid #383838;
+    }
+
+    .vcard-icon-box {
+      background: linear-gradient(135deg, rgba(255, 219, 112, 0.14) 0%, rgba(30, 30, 31, 0.92) 60%);
+      border: 1px solid rgba(255, 219, 112, 0.24);
+      box-shadow: -4px 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .gold-accent-bar {
+      width: 40px;
+      height: 5px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #ffdb70 0%, #f5b942 100%);
+    }
+
+    @keyframes fadeInPanel {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeInPanel 0.32s ease forwards;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #121212;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #383838;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ffdb70;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian text-[#fafafa] selection:bg-gold selection:text-obsidian">
+
+  <!-- Main Container -->
+  <main class="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-14 pb-24 lg:pb-14">
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+      <!-- =========================================================
+           LEFT SIDEBAR (Sticky on Desktop, Collapsible on Mobile)
+           ========================================================= -->
+      <aside class="w-full lg:w-[300px] xl:w-[315px] lg:sticky lg:top-10 bg-eerie border border-jet rounded-card p-5 sm:p-6 shadow-vcard shrink-0 relative overflow-hidden">
+
+        <!-- Mobile Show Contacts Toggle Button -->
+        <button
+          id="toggleContactsBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="sidebarMoreInfo"
+          class="lg:hidden absolute top-0 right-0 px-3.5 py-2 text-xs font-medium text-gold bg-onyx border-b border-l border-jet rounded-bl-2xl rounded-tr-card hover:bg-jet transition flex items-center gap-1.5"
+        >
+          <span data-i18n="sidebar.showContacts">Контакты</span>
+          <svg id="toggleContactsIcon" class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Avatar & Identity -->
+        <div class="flex flex-row lg:flex-col items-center gap-4 text-left lg:text-center pt-1 lg:pt-2">
+          <!-- Avatar Frame: place avatar.jpg next to index.html; falls back gracefully to styled monogram -->
+          <div class="w-20 h-20 sm:w-24 sm:h-24 lg:w-36 lg:h-36 rounded-[24px] bg-gradient-to-br from-[#343436] to-[#232325] border border-jet flex items-center justify-center shrink-0 overflow-hidden shadow-tile relative">
+            <img
+              id="avatarImg"
+              src="avatar.jpg"
+              alt="Andrey Dementyev"
+              class="w-full h-full object-cover"
+              onerror="this.classList.add('hidden'); document.getElementById('avatarFallback').classList.remove('hidden');"
+            />
+            <div id="avatarFallback" class="hidden w-full h-full flex items-center justify-center bg-gradient-to-br from-[#2a2a2c] to-[#1a1a1c] p-2">
+              <div class="w-full h-full rounded-[18px] border border-gold/35 flex items-center justify-center bg-gold/5">
+                <span id="avatarMonogram" class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-wider text-gold">АД</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="min-w-0">
+            <h1 id="profileName" class="text-xl sm:text-2xl font-semibold text-[#fafafa] tracking-tight" data-i18n="sidebar.name">
+              Андрей Дементьев
+            </h1>
+            <p class="mt-2 inline-block px-3 py-1 rounded-lg bg-onyx border border-jet/80 text-xs font-normal text-light-gray leading-snug" data-i18n="sidebar.role">
+              Lead Data Analyst · BI Architect · Mentor
+            </p>
+          </div>
+        </div>
+
+        <!-- Collapsible Contact Details -->
+        <div id="sidebarMoreInfo" class="hidden lg:block mt-6">
+          <div class="h-px bg-jet w-full mb-5"></div>
+
+          <ul class="space-y-3.5">
+            <!-- Email -->
+            <li class="flex items-center gap-3.5">
+              <div class="vcard-icon-box w-10 h-10 rounded-xl flex items-center justify-center text-gold shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="4" width="20" height="16" rx="3" />
+                  <path d="M22 7l-10 6L2 7" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-[11px] uppercase tracking-wider text-muted-gray" data-i18n="sidebar.emailLabel">Email</p>
+                <div class="flex items-center gap-1.5">
+                  <a id="sidebarEmailLink" href="mailto:andrey.v.dementyev@gmail.com" class="text-xs text-[#fafafa] hover:text-gold transition truncate block">
+                    andrey.v.dementyev@gmail.com
+                  </a>
+                  <button type="button" class="copy-email-btn text-muted-gray hover:text-gold transition shrink-0 p-1" aria-label="Copy Email" title="Copy Email">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="9" y="9" width="13" height="13" rx="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </li>
+
+            <!-- Telegram -->
+            <li class="flex items-center gap-3.5">
+              <div class="vcard-icon-box w-10 h-10 rounded-xl flex items-center justify-center text-gold shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] uppercase tracking-wider text-muted-gray">Telegram</p>
+                <a id="sidebarTelegramLink" href="https://t.me/andrey_dementyev" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm text-[#fafafa] hover:text-gold transition truncate block">
+                  @andrey_dementyev
+                </a>
+              </div>
+            </li>
+
+            <!-- WhatsApp -->
+            <li class="flex items-center gap-3.5">
+              <div class="vcard-icon-box w-10 h-10 rounded-xl flex items-center justify-center text-gold shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 13.97c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.17 1.42Z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] uppercase tracking-wider text-muted-gray">WhatsApp</p>
+                <a id="sidebarWhatsappLink" href="https://wa.me/79370732723" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm text-[#fafafa] hover:text-gold transition truncate block">
+                  +7 (937) 073-27-23
+                </a>
+              </div>
+            </li>
+
+            <!-- Location -->
+            <li class="flex items-center gap-3.5">
+              <div class="vcard-icon-box w-10 h-10 rounded-xl flex items-center justify-center text-gold shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] uppercase tracking-wider text-muted-gray" data-i18n="sidebar.locationLabel">Локация</p>
+                <p class="text-xs sm:text-sm text-[#fafafa] leading-snug" data-i18n="sidebar.locationValue">Испания / ЕС · Удалённо</p>
+              </div>
+            </li>
+
+            <!-- Schedule -->
+            <li class="flex items-center gap-3.5">
+              <div class="vcard-icon-box w-10 h-10 rounded-xl flex items-center justify-center text-gold shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] uppercase tracking-wider text-muted-gray" data-i18n="sidebar.scheduleLabel">График</p>
+                <p class="text-xs sm:text-sm text-[#fafafa] leading-snug" data-i18n="sidebar.scheduleValue">Пн–Пт, 8 ч/день · кроме праздников</p>
+              </div>
+            </li>
+
+            <!-- Languages -->
+            <li class="flex items-center gap-3.5">
+              <div class="vcard-icon-box w-10 h-10 rounded-xl flex items-center justify-center text-gold shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] uppercase tracking-wider text-muted-gray" data-i18n="sidebar.languagesLabel">Языки</p>
+                <p class="text-xs sm:text-sm text-[#fafafa]">RU · EN · ES</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="h-px bg-jet w-full my-5"></div>
+
+          <!-- Quick Messenger Icons Row -->
+          <div class="flex items-center justify-start lg:justify-center gap-3">
+            <a id="iconEmail" href="mailto:andrey.v.dementyev@gmail.com" aria-label="Email"
+               class="w-10 h-10 rounded-xl bg-onyx border border-jet flex items-center justify-center text-light-gray hover:text-gold hover:border-gold/50 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="M22 7l-10 6L2 7" />
+              </svg>
+            </a>
+            <a id="iconTelegram" href="https://t.me/andrey_dementyev" target="_blank" rel="noopener noreferrer" aria-label="Telegram"
+               class="w-10 h-10 rounded-xl bg-onyx border border-jet flex items-center justify-center text-light-gray hover:text-gold hover:border-gold/50 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+              </svg>
+            </a>
+            <a id="iconWhatsapp" href="https://wa.me/79370732723" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+               class="w-10 h-10 rounded-xl bg-onyx border border-jet flex items-center justify-center text-light-gray hover:text-gold hover:border-gold/50 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 13.97c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.17 1.42Z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- =========================================================
+           RIGHT MAIN CONTENT PANEL
+           ========================================================= -->
+      <section class="w-full flex-1 bg-eerie border border-jet rounded-card shadow-vcard relative overflow-hidden min-w-0">
+
+        <!-- Top Header Bar: Language Switcher + Desktop Navigation -->
+        <header class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 pt-5 pb-4 lg:py-0 lg:pl-7 lg:pr-0 border-b border-jet/70 lg:border-b-0">
+          <!-- Language Switcher Pill -->
+          <div class="inline-flex items-center bg-onyx border border-jet rounded-full p-1 lg:my-4" role="group" aria-label="Language switcher">
+            <button type="button" data-lang-btn="ru" class="lang-btn px-3.5 py-1 text-xs font-semibold rounded-full transition">RU</button>
+            <button type="button" data-lang-btn="en" class="lang-btn px-3.5 py-1 text-xs font-semibold rounded-full transition">EN</button>
+            <button type="button" data-lang-btn="es" class="lang-btn px-3.5 py-1 text-xs font-semibold rounded-full transition">ES</button>
+          </div>
+
+          <!-- Desktop Navigation Bar (vCard corner style) -->
+          <nav class="hidden lg:flex items-center gap-6 bg-onyx/90 border-b border-l border-jet rounded-bl-[20px] px-7 py-4" aria-label="Primary Navigation">
+            <button type="button" data-tab-btn="about" class="nav-btn text-sm font-medium transition text-gold" data-i18n="nav.about">Обо мне</button>
+            <button type="button" data-tab-btn="resume" class="nav-btn text-sm font-medium transition text-light-gray hover:text-white" data-i18n="nav.resume">Резюме</button>
+            <button type="button" data-tab-btn="services" class="nav-btn text-sm font-medium transition text-light-gray hover:text-white" data-i18n="nav.services">Услуги</button>
+            <button type="button" data-tab-btn="contact" class="nav-btn text-sm font-medium transition text-light-gray hover:text-white" data-i18n="nav.contact">Контакты</button>
+          </nav>
+        </header>
+
+        <!-- Content Wrapper -->
+        <div class="px-5 sm:px-7 lg:px-8 py-6 sm:py-8">
+
+          <!-- =====================================================
+               TAB 1: ABOUT
+               ===================================================== -->
+          <article id="tab-about" class="tab-panel active">
+            <div class="mb-6">
+              <h2 class="text-2xl sm:text-3xl font-semibold text-[#fafafa]" data-i18n="about.title">Обо мне</h2>
+              <div class="gold-accent-bar mt-3"></div>
+            </div>
+
+            <div class="space-y-4 text-sm sm:text-[15px] leading-relaxed text-light-gray font-body">
+              <p data-i18n="about.p1"></p>
+              <p data-i18n="about.p2"></p>
+            </div>
+
+            <!-- 3 Compact Key Metric Highlights -->
+            <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="bg-onyx/80 border border-jet rounded-2xl p-4">
+                <p class="text-xl sm:text-2xl font-bold text-gold">14+</p>
+                <p class="mt-1 text-xs sm:text-sm text-light-gray font-body" data-i18n="about.metric1"></p>
+              </div>
+              <div class="bg-onyx/80 border border-jet rounded-2xl p-4">
+                <p class="text-xl sm:text-2xl font-bold text-gold">10+</p>
+                <p class="mt-1 text-xs sm:text-sm text-light-gray font-body" data-i18n="about.metric2"></p>
+              </div>
+              <div class="bg-onyx/80 border border-jet rounded-2xl p-4">
+                <p class="text-xl sm:text-2xl font-bold text-gold">6+</p>
+                <p class="mt-1 text-xs sm:text-sm text-light-gray font-body" data-i18n="about.metric3"></p>
+              </div>
+            </div>
+
+            <!-- What I Do (2x2 Grid) -->
+            <div class="mt-9">
+              <h3 class="text-xl font-semibold text-[#fafafa] mb-5" data-i18n="about.whatIDo"></h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <!-- Service 1 -->
+                <div class="vcard-tile rounded-2xl p-5 flex items-start gap-4 hover:border-gold/40 transition">
+                  <div class="vcard-icon-box w-12 h-12 rounded-xl flex items-center justify-center text-gold shrink-0">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <ellipse cx="12" cy="5" rx="8" ry="3" />
+                      <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+                      <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-base font-semibold text-[#fafafa]" data-i18n="about.card1Title"></h4>
+                    <p class="mt-1.5 text-xs sm:text-sm text-light-gray font-body leading-relaxed" data-i18n="about.card1Desc"></p>
+                  </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="vcard-tile rounded-2xl p-5 flex items-start gap-4 hover:border-gold/40 transition">
+                  <div class="vcard-icon-box w-12 h-12 rounded-xl flex items-center justify-center text-gold shrink-0">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="3" y="3" width="8" height="8" rx="1.5" />
+                      <rect x="13" y="3" width="8" height="5" rx="1.5" />
+                      <rect x="13" y="10" width="8" height="11" rx="1.5" />
+                      <rect x="3" y="13" width="8" height="8" rx="1.5" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-base font-semibold text-[#fafafa]" data-i18n="about.card2Title"></h4>
+                    <p class="mt-1.5 text-xs sm:text-sm text-light-gray font-body leading-relaxed" data-i18n="about.card2Desc"></p>
+                  </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="vcard-tile rounded-2xl p-5 flex items-start gap-4 hover:border-gold/40 transition">
+                  <div class="vcard-icon-box w-12 h-12 rounded-xl flex items-center justify-center text-gold shrink-0">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7l3-7z" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-base font-semibold text-[#fafafa]" data-i18n="about.card3Title"></h4>
+                    <p class="mt-1.5 text-xs sm:text-sm text-light-gray font-body leading-relaxed" data-i18n="about.card3Desc"></p>
+                  </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="vcard-tile rounded-2xl p-5 flex items-start gap-4 hover:border-gold/40 transition">
+                  <div class="vcard-icon-box w-12 h-12 rounded-xl flex items-center justify-center text-gold shrink-0">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-base font-semibold text-[#fafafa]" data-i18n="about.card4Title"></h4>
+                    <p class="mt-1.5 text-xs sm:text-sm text-light-gray font-body leading-relaxed" data-i18n="about.card4Desc"></p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Testimonials Section (Clickable Cards -> Modal) -->
+            <div class="mt-10">
+              <h3 class="text-xl font-semibold text-[#fafafa] mb-5" data-i18n="about.testimonialsTitle"></h3>
+              <div id="testimonialsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+          </article>
+
+          <!-- =====================================================
+               TAB 2: RESUME
+               ===================================================== -->
+          <article id="tab-resume" class="tab-panel">
+            <div class="mb-6">
+              <h2 class="text-2xl sm:text-3xl font-semibold text-[#fafafa]" data-i18n="resume.title"></h2>
+              <div class="gold-accent-bar mt-3"></div>
+            </div>
+
+            <!-- Work Experience Timeline -->
+            <div class="mb-9">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="vcard-icon-box w-10 h-10 rounded-xl flex items-center justify-center text-gold">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="2" y="7" width="20" height="14" rx="2" />
+                    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                  </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-[#fafafa]" data-i18n="resume.expTitle"></h3>
+              </div>
+
+              <ol id="experienceTimeline" class="relative border-l border-jet ml-5 space-y-6"></ol>
+            </div>
+
+            <!-- Education Timeline -->
+            <div class="mb-9">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="vcard-icon-box w-10 h-10 rounded-xl flex items-center justify-center text-gold">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-[#fafafa]" data-i18n="resume.eduTitle"></h3>
+              </div>
+
+              <ol class="relative border-l border-jet ml-5 space-y-4">
+                <li class="pl-6 relative">
+                  <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-gold ring-4 ring-gold/15"></span>
+                  <h4 class="text-sm sm:text-base font-semibold text-[#fafafa]" data-i18n="resume.eduSchool"></h4>
+                  <p class="text-xs font-medium text-gold mt-0.5">2014</p>
+                  <p class="mt-1.5 text-xs sm:text-sm text-light-gray font-body leading-relaxed" data-i18n="resume.eduDegree"></p>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Categorized Technical Stack -->
+            <div>
+              <h3 class="text-xl font-semibold text-[#fafafa] mb-4" data-i18n="resume.stackTitle"></h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div class="vcard-tile rounded-2xl p-5">
+                  <h4 class="text-xs uppercase tracking-wider font-semibold text-gold mb-3" data-i18n="resume.stackCat1"></h4>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">SQL</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Python</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Scala</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Oracle PL/SQL</span>
+                  </div>
+                </div>
+
+                <div class="vcard-tile rounded-2xl p-5">
+                  <h4 class="text-xs uppercase tracking-wider font-semibold text-gold mb-3" data-i18n="resume.stackCat2"></h4>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">PostgreSQL</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">ClickHouse</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Greenplum</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Oracle</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">MS SQL</span>
+                  </div>
+                </div>
+
+                <div class="vcard-tile rounded-2xl p-5">
+                  <h4 class="text-xs uppercase tracking-wider font-semibold text-gold mb-3" data-i18n="resume.stackCat3"></h4>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Apache Spark</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Apache Airflow</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Apache Kafka</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Azure (ADLS Gen2, ADF, Databricks)</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Terraform</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">CI/CD</span>
+                  </div>
+                </div>
+
+                <div class="vcard-tile rounded-2xl p-5">
+                  <h4 class="text-xs uppercase tracking-wider font-semibold text-gold mb-3" data-i18n="resume.stackCat4"></h4>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Power BI</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Tableau</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">DataLens</span>
+                  </div>
+                </div>
+
+                <div class="vcard-tile rounded-2xl p-5 sm:col-span-2">
+                  <h4 class="text-xs uppercase tracking-wider font-semibold text-gold mb-3" data-i18n="resume.stackCat5"></h4>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Data Vault</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Star Schema / Snowflake</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">ETL / ELT</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">BPMN</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">UML</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Agile / Scrum</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Jira</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Confluence</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">Enterprise Architect</span>
+                    <span class="px-3 py-1 rounded-xl bg-onyx border border-jet text-xs text-[#fafafa] font-medium">draw.io</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </article>
+
+          <!-- =====================================================
+               TAB 3: SERVICES & FORMATS
+               ===================================================== -->
+          <article id="tab-services" class="tab-panel">
+            <div class="mb-6">
+              <h2 class="text-2xl sm:text-3xl font-semibold text-[#fafafa]" data-i18n="services.title"></h2>
+              <div class="gold-accent-bar mt-3"></div>
+            </div>
+
+            <!-- Interactive Filter Bar -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-6" role="tablist" aria-label="Service Categories">
+              <button type="button" data-filter="all" class="service-filter-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-gold text-obsidian transition" data-i18n="services.filterAll"></button>
+              <button type="button" data-filter="b2b" class="service-filter-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-onyx border border-jet text-light-gray hover:text-white transition" data-i18n="services.filterB2B"></button>
+              <button type="button" data-filter="mentoring" class="service-filter-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-onyx border border-jet text-light-gray hover:text-white transition" data-i18n="services.filterMentoring"></button>
+            </div>
+
+            <!-- Filterable Services Grid -->
+            <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+            <!-- Collaboration Format Note -->
+            <div class="mt-8 bg-onyx/80 border border-gold/25 rounded-2xl p-5">
+              <h3 class="text-sm font-semibold text-gold uppercase tracking-wider mb-2" data-i18n="services.formatTitle"></h3>
+              <p class="text-xs sm:text-sm text-light-gray font-body leading-relaxed" data-i18n="services.formatDesc"></p>
+            </div>
+          </article>
+
+          <!-- =====================================================
+               TAB 4: CONTACT (NO FORM — DIRECT CHANNELS ONLY)
+               ===================================================== -->
+          <article id="tab-contact" class="tab-panel">
+            <div class="mb-6">
+              <h2 class="text-2xl sm:text-3xl font-semibold text-[#fafafa]" data-i18n="contact.title"></h2>
+              <div class="gold-accent-bar mt-3"></div>
+            </div>
+
+            <p class="text-sm sm:text-[15px] text-light-gray font-body leading-relaxed mb-6" data-i18n="contact.intro"></p>
+
+            <!-- Prominent Direct Contact Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-7">
+              <!-- Email Card -->
+              <div class="vcard-tile rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-gold/40 transition">
+                <div>
+                  <div class="vcard-icon-box w-11 h-11 rounded-xl flex items-center justify-center text-gold mb-3.5">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="2" y="4" width="20" height="16" rx="3" />
+                      <path d="M22 7l-10 6L2 7" />
+                    </svg>
+                  </div>
+                  <h3 class="text-base font-semibold text-[#fafafa]">Email</h3>
+                  <p id="contactEmailDisplay" class="mt-1 text-xs text-light-gray break-all">andrey.v.dementyev@gmail.com</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <a id="contactMailtoBtn" href="mailto:andrey.v.dementyev@gmail.com"
+                     class="flex-1 text-center px-3 py-2 rounded-xl bg-gradient-to-r from-gold to-gold-deep text-obsidian text-xs font-semibold hover:opacity-95 transition"
+                     data-i18n="contact.writeEmail"></a>
+                  <button type="button"
+                     class="copy-email-btn px-3 py-2 rounded-xl bg-onyx border border-jet text-xs font-medium text-[#fafafa] hover:border-gold hover:text-gold transition"
+                     data-i18n="contact.copyBtn"></button>
+                </div>
+              </div>
+
+              <!-- Telegram Card -->
+              <div class="vcard-tile rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-gold/40 transition">
+                <div>
+                  <div class="vcard-icon-box w-11 h-11 rounded-xl flex items-center justify-center text-gold mb-3.5">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+                    </svg>
+                  </div>
+                  <h3 class="text-base font-semibold text-[#fafafa]">Telegram</h3>
+                  <p id="contactTelegramDisplay" class="mt-1 text-xs text-light-gray">@andrey_dementyev</p>
+                </div>
+                <a id="contactTelegramBtn" href="https://t.me/andrey_dementyev" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center px-3 py-2 rounded-xl bg-onyx border border-gold/40 text-gold text-xs font-semibold hover:bg-gold hover:text-obsidian transition"
+                   data-i18n="contact.openTelegram"></a>
+              </div>
+
+              <!-- WhatsApp Card -->
+              <div class="vcard-tile rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-gold/40 transition">
+                <div>
+                  <div class="vcard-icon-box w-11 h-11 rounded-xl flex items-center justify-center text-gold mb-3.5">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 13.97c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.17 1.42Z"/>
+                    </svg>
+                  </div>
+                  <h3 class="text-base font-semibold text-[#fafafa]">WhatsApp</h3>
+                  <p id="contactWhatsappDisplay" class="mt-1 text-xs text-light-gray">+7 (937) 073-27-23</p>
+                </div>
+                <a id="contactWhatsappBtn" href="https://wa.me/79370732723" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center px-3 py-2 rounded-xl bg-onyx border border-gold/40 text-gold text-xs font-semibold hover:bg-gold hover:text-obsidian transition"
+                   data-i18n="contact.openWhatsapp"></a>
+              </div>
+            </div>
+
+            <!-- Work & Collaboration Details Card -->
+            <div class="vcard-tile rounded-2xl p-6">
+              <h3 class="text-lg font-semibold text-[#fafafa] mb-4" data-i18n="contact.detailsTitle"></h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs sm:text-sm font-body">
+                <div>
+                  <p class="text-[11px] uppercase tracking-wider text-gold font-semibold" data-i18n="contact.geoLabel"></p>
+                  <p class="mt-1 text-light-gray" data-i18n="contact.geoVal"></p>
+                </div>
+                <div>
+                  <p class="text-[11px] uppercase tracking-wider text-gold font-semibold" data-i18n="contact.langLabel"></p>
+                  <p class="mt-1 text-light-gray" data-i18n="contact.langVal"></p>
+                </div>
+                <div>
+                  <p class="text-[11px] uppercase tracking-wider text-gold font-semibold" data-i18n="contact.scheduleLabel"></p>
+                  <p class="mt-1 text-light-gray" data-i18n="contact.scheduleVal"></p>
+                </div>
+                <div>
+                  <p class="text-[11px] uppercase tracking-wider text-gold font-semibold" data-i18n="contact.legalLabel"></p>
+                  <p class="mt-1 text-light-gray" data-i18n="contact.legalVal"></p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar (vCard style) -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-onyx/95 backdrop-blur-md border-t border-jet px-2 py-2.5 flex items-center justify-around shadow-vcard" aria-label="Mobile Navigation">
+    <button type="button" data-tab-btn="about" class="nav-btn text-xs font-medium px-2.5 py-1.5 rounded-lg transition text-gold" data-i18n="nav.about">Обо мне</button>
+    <button type="button" data-tab-btn="resume" class="nav-btn text-xs font-medium px-2.5 py-1.5 rounded-lg transition text-light-gray" data-i18n="nav.resume">Резюме</button>
+    <button type="button" data-tab-btn="services" class="nav-btn text-xs font-medium px-2.5 py-1.5 rounded-lg transition text-light-gray" data-i18n="nav.services">Услуги</button>
+    <button type="button" data-tab-btn="contact" class="nav-btn text-xs font-medium px-2.5 py-1.5 rounded-lg transition text-light-gray" data-i18n="nav.contact">Контакты</button>
+  </nav>
+
+  <!-- Testimonial Modal Popup -->
+  <div id="testimonialModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalAuthorName">
+    <div class="bg-eerie border border-jet rounded-card max-w-lg w-full p-6 sm:p-7 shadow-vcard relative">
+      <button id="closeModalBtn" type="button" aria-label="Close"
+              class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-onyx border border-jet text-light-gray hover:text-gold flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="flex items-center gap-4 mb-4">
+        <div id="modalAvatar" class="w-14 h-14 rounded-2xl bg-onyx border border-gold/30 flex items-center justify-center text-gold font-semibold text-lg shrink-0"></div>
+        <div>
+          <h4 id="modalAuthorName" class="text-base sm:text-lg font-semibold text-[#fafafa]"></h4>
+          <p id="modalAuthorRole" class="text-xs text-gold mt-0.5"></p>
+        </div>
+      </div>
+      <p id="modalQuote" class="text-sm text-light-gray font-body leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- Toast Notification (for Copy Email) -->
+  <div id="toastBanner" class="pointer-events-none opacity-0 translate-y-2 fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 px-4 py-2.5 rounded-xl bg-gold text-obsidian text-xs sm:text-sm font-semibold shadow-vcard transition-all duration-200">
+    Copied!
+  </div>
+
+  <!-- =========================================================
+       APPLICATION LOGIC & TRILINGUAL DICTIONARY
+       ========================================================= -->
+  <script>
+    /**
+     * =========================================================
+     * 1. SITE_CONFIG — EDIT YOUR PERSONAL DETAILS HERE
+     * =========================================================
+     */
+    const SITE_CONFIG = {
+      // Name automatically switches with language.
+      // You can change ES to 'Andrés Dementyev' if you prefer.
+      names: {
+        ru: 'Андрей Дементьев',
+        en: 'Andrey Dementyev',
+        es: 'Andrey Dementyev'
+      },
+      monograms: {
+        ru: 'АД',
+        en: 'AD',
+        es: 'AD'
+      },
+      avatarPath: 'avatar.jpg',
+      email: 'andrey.v.dementyev@gmail.com',
+      // Replace with your exact Telegram @username if different:
+      telegramUrl: 'https://t.me/andrey_dementyev',
+      telegramHandle: '@andrey_dementyev',
+      // Replace with your Spanish number later if needed (digits only in URL):
+      whatsappUrl: 'https://wa.me/79370732723',
+      whatsappDisplay: '+7 (937) 073-27-23'
+    };
+
+    /**
+     * =========================================================
+     * 2. TRANSLATIONS (RU / EN / ES)
+     * =========================================================
+     */
+    const TRANSLATIONS = {
+      ru: {
+        metaTitle: 'Андрей Дементьев — Lead Data Analyst, BI Architect & Mentor',
+        copiedToast: 'Email скопирован!',
+        nav: {
+          about: 'Обо мне',
+          resume: 'Резюме',
+          services: 'Услуги',
+          contact: 'Контакты'
+        },
+        sidebar: {
+          name: SITE_CONFIG.names.ru,
+          role: 'Lead Data Analyst · BI Architect · Mentor',
+          showContacts: 'Контакты',
+          hideContacts: 'Скрыть',
+          emailLabel: 'Почта',
+          locationLabel: 'Локация',
+          locationValue: 'Испания / ЕС · Удалённо',
+          scheduleLabel: 'График',
+          scheduleValue: 'Пн–Пт, 8 ч/день · кроме праздников',
+          languagesLabel: 'Языки'
+        },
+        about: {
+          title: 'Обо мне',
+          p1: 'Ведущий аналитик данных, BI-архитектор и консультант с опытом в ИТ более 14 лет (из них свыше 13 лет в доменах страхования и телекоммуникаций). Более 6 лет проектирую корпоративные хранилища данных (Data Vault, Star Schema), аналитические и оперативные витрины, а также Data Lakes — за плечами более 10 успешно завершённых end-to-end проектов.',
+          p2: 'Работаю в статусе Autónomo в Испании с клиентами из Испании, ЕС и международного рынка на русском, английском и испанском языках. Совмещаю B2B-консалтинг с менторством: более 6 лет развиваю аналитиков (включая 3 года в роли ресурсного менеджера) и более 3 лет преподаю в коммерческой школе системного анализа.',
+          metric1: 'лет опыта в ИТ и данных',
+          metric2: 'внедрённых DWH / BI проектов',
+          metric3: 'лет менторства и преподавания',
+          whatIDo: 'Чем я занимаюсь',
+          card1Title: 'B2B-консалтинг по данным и DWH',
+          card1Desc: 'Проектирование Data Vault, Star Schema и Data Lakes, архитектура ETL/ELT, подготовка POC, ADR, S2T и SRS от presale до UAT.',
+          card2Title: 'BI-аналитика и визуализация',
+          card2Desc: 'Дашборды в Power BI, Tableau и DataLens, построение систем KPI, контроль качества данных и подготовка датасетов для DS-команд.',
+          card3Title: 'Системный анализ и лидирование',
+          card3Desc: 'Моделирование BPMN/UML, сбор и формализация требований, управление поставками в ролях Scrum Master и Data Team Lead.',
+          card4Title: 'Менторство и обучение аналитике',
+          card4Desc: 'Индивидуальное менторство 1-на-1, рост до Middle/Senior, подготовка по SQL, DWH и системному анализу, онбординг команд.',
+          testimonialsTitle: 'Отзывы клиентов и учеников',
+          testimonials: [
+            {
+              initials: 'АК',
+              name: 'Алексей Крылов',
+              role: 'Head of Data Engineering · FinTech (ЕС)',
+              short: 'Андрей выстроил архитектуру нашего DWH на Data Vault и навёл порядок в S2T-документации. Команда быстро переняла стандарты и сократила время вывода витрин в продакшн.',
+              full: 'Андрей подключился к нашему проекту на этапе переработки аналитической платформы. Он спроектировал архитектуру DWH по методологии Data Vault, подготовил понятные ADR и S2T-спецификации и помог настроить процесс приёмки UAT. Благодаря его системному подходу мы сократили время вывода новых витрин в продакшн и избавились от расхождений в отчётности.'
+            },
+            {
+              initials: 'ER',
+              name: 'Elena Ruiz',
+              role: 'BI Product Owner · Страхование (Испания)',
+              short: 'Редкое сочетание глубокой технической экспертизы и умения говорить на языке бизнеса. Дашборды в Tableau и новая система KPI стали опорой для руководства.',
+              full: 'Работать с Андреем было максимально комфортно: он глубоко понимает специфику страхового бизнеса и умеет переводить сложные запросы стейкхолдеров в чёткие технические требования. Созданные витрины и дашборды в Tableau сделали ключевые метрики прозрачными для руководства, а вся документация была передана в идеальном порядке.'
+            },
+            {
+              initials: 'МС',
+              name: 'Мария Соколова',
+              role: 'Middle Data Analyst · Менторство 1-на-1',
+              short: 'За 4 месяца менторства закрыла пробелы по моделированию DWH, SQL и системному анализу. Уверенно прошла техническое интервью и получила оффер в международную компанию.',
+              full: 'Пришла к Андрею с опытом базовой аналитики и целью вырасти до уровня Middle. Мы разобрали проектирование витрин (Star Schema, Data Vault), сложные SQL-задачи и правила оформления S2T. Андрей объясняет структурно и без воды, всегда даёт честную обратную связь по учебным кейсам. Через 4 месяца я получила оффер в европейскую продуктовую компанию.'
+            },
+            {
+              initials: 'ДВ',
+              name: 'Дмитрий Волков',
+              role: 'System & BI Analyst · Выпускник курса',
+              short: 'Один из лучших преподавателей: реальные примеры из enterprise-проектов, разбор ошибок и понятные шаблоны артефактов, которые сразу применяешь в работе.',
+              full: 'Учился у Андрея на курсе по системному и BI-анализу. Больше всего ценю практическую направленность: вместо сухой теории мы разбирали реальные кейсы из телекома и банков, строили BPMN-схемы и проектировали потоки данных. Шаблонами документации и подходами к сбору требований я до сих пор пользуюсь на своих проектах.'
+            }
+          ]
+        },
+        resume: {
+          title: 'Резюме',
+          expTitle: 'Опыт работы',
+          eduTitle: 'Образование',
+          eduSchool: 'Самарский государственный технический университет (СамГТУ)',
+          eduDegree: 'Факультет автоматики и информационных технологий · Вычислительные машины, комплексы, системы и сети (Высшее образование).',
+          stackTitle: 'Технический стек',
+          stackCat1: 'Языки и запросы',
+          stackCat2: 'Базы данных и DWH',
+          stackCat3: 'Big Data, Cloud и оркестрация',
+          stackCat4: 'BI и визуализация',
+          stackCat5: 'Архитектура и методологии',
+          experience: [
+            {
+              role: 'Lead BI Analyst / Lead Data Analyst — Лансофт',
+              period: 'Сентябрь 2022 — настоящее время',
+              desc: 'Участие в проектах от presale до UAT в роли архитектора и ведущего аналитика данных. Проектирование DWH (Data Vault), аналитических и оперативных витрин, ETL-процессов и алгоритмов управления данными. Подготовка POC, VnS, ADR, S2T, SRS; организация релизов, управление data-командой, ресурсный менеджмент, адаптация и обучение сотрудников. Стек: Airflow, PostgreSQL, Greenplum, Tableau, Enterprise Architect.'
+            },
+            {
+              role: 'Senior BI Analyst / Senior Data Analyst — EPAM Kazakhstan',
+              period: 'Декабрь 2021 — Сентябрь 2022',
+              desc: 'Проектирование Data Lake и исследование данных клиента: User Stories, Data Flow Diagrams, S2T-документация, очистка, проверка качества данных и подготовка датасетов для команды Data Science. Стек: Azure Data Lake Gen2, Azure Data Factory, Azure Databricks, Python, Scala, Terraform, CI/CD.'
+            },
+            {
+              role: 'BI Analyst / Data Analyst — EPAM Systems',
+              period: 'Ноябрь 2019 — Декабрь 2021',
+              desc: 'Проектирование ER-моделей DWH (Data Vault) и витрин данных (Star Schema), разработка ELT-процессов, сбор и формализация требований (BRD, SRS, S2T, ADR), алгоритмы datafix, онбординг и менторство аналитиков. Стек: PostgreSQL, Tableau, Enterprise Architect.'
+            },
+            {
+              role: 'System Analyst — EPAM Systems',
+              period: 'Октябрь 2018 — Ноябрь 2019',
+              desc: 'Организация сбора, анализа и согласования требований, подготовка VnS, BRD, SRS и UI-прототипов, моделирование процессов в BPMN и UML, проведение UAT, ведение команды в роли Scrum Master и планирование спринтов. Стек: Oracle, IBM BPM, Jira.'
+            },
+            {
+              role: 'Software Engineer — EPAM Systems',
+              period: 'Июль 2017 — Октябрь 2018',
+              desc: 'Проектирование и разработка OLTP, backend и frontend, реализация workflow в IBM BPM (BPMN), архитектурное консультирование бизнес-аналитиков. Стек: Oracle, Delphi, IBM BPM.'
+            },
+            {
+              role: 'Менеджер по развитию систем / Старший инженер — МегаФон',
+              period: '2014 — 2017',
+              desc: 'Координация проектов от сбора требований до ввода в эксплуатацию, формирование команды, контроль сроков и качества поставок, управленческая отчётность и автоматизация бизнес-процессов. Стек: Oracle, RabbitMQ, Jira.'
+            },
+            {
+              role: 'Инженер-программист — ООО Тариффер, КБ Солидарность, СамГТУ',
+              period: '2011 — 2014',
+              desc: 'Разработка и сопровождение телеком-систем (MNP) и банковского ПО, моделирование бизнес-процессов, проектирование отчётности на MS SQL и Oracle.'
+            }
+          ]
+        },
+        services: {
+          title: 'Услуги и форматы',
+          filterAll: 'Все',
+          filterB2B: 'B2B-консалтинг',
+          filterMentoring: 'Менторство',
+          tagB2B: 'B2B-консалтинг',
+          tagMentoring: 'Менторство',
+          items: [
+            {
+              cat: 'b2b',
+              title: 'Аудит и проектирование DWH / Data Lake',
+              desc: 'Разработка архитектуры хранилищ данных (Data Vault, Star Schema), проектирование ETL/ELT-пайплайнов, аудит текущих потоков и подготовка ADR/S2T-документации.'
+            },
+            {
+              cat: 'b2b',
+              title: 'Внедрение BI и автоматизация отчётности',
+              desc: 'Выстраивание системы KPI и создание интерактивных дашбордов под ключ в Power BI, Tableau или DataLens для руководства и продуктовых команд.'
+            },
+            {
+              cat: 'b2b',
+              title: 'Fractional Lead Data Analyst (ЕС и мир)',
+              desc: 'Регулярное B2B-сопровождение компаний и стартапов: аналитика, контроль качества данных, ведение data-команды и взаимодействие со стейкхолдерами.'
+            },
+            {
+              cat: 'mentoring',
+              title: 'Индивидуальное менторство 1-на-1',
+              desc: 'Персональная программа роста в аналитике данных и системном анализе: от базовых навыков до уверенного уровня Middle/Senior.'
+            },
+            {
+              cat: 'mentoring',
+              title: 'Мок-интервью и ревью портфолио',
+              desc: 'Подготовка к техническим собеседованиям по SQL, DWH, BI и системному анализу, разбор резюме и упаковка практических кейсов.'
+            },
+            {
+              cat: 'mentoring',
+              title: 'Корпоративное обучение и онбординг команд',
+              desc: 'Практические воркшопы для аналитиков и бизнес-команд, постановка процессов передачи знаний, стандартов документации и работы с данными.'
+            }
+          ],
+          formatTitle: 'Формат сотрудничества',
+          formatDesc: 'Официальный статус Autónomo в Испании (B2B-договоры и инвойсы для компаний из Испании, ЕС и всего мира). Удалённый формат работы, стандартный график Пн–Пт (8 ч/день, за исключением официальных праздников), коммуникация на русском, английском и испанском языках.'
+        },
+        contact: {
+          title: 'Контакты',
+          intro: 'Выберите удобный способ связи — отвечаю оперативно в рабочие дни. Открыт к B2B-проектам, консалтингу и индивидуальному менторству.',
+          writeEmail: 'Написать',
+          copyBtn: 'Копировать',
+          openTelegram: 'Открыть Telegram',
+          openWhatsapp: 'Открыть WhatsApp',
+          detailsTitle: 'Условия работы и детали',
+          geoLabel: 'География',
+          geoVal: 'Испания, страны ЕС и международный рынок (удалённо)',
+          langLabel: 'Рабочие языки',
+          langVal: 'Русский, английский, испанский',
+          scheduleLabel: 'График работы',
+          scheduleVal: 'Понедельник – пятница, 8 часов в день (кроме официальных праздников)',
+          legalLabel: 'Юридический статус',
+          legalVal: 'Autónomo в Испании · Официальные B2B-договоры и инвойсы'
+        }
+      },
+
+      en: {
+        metaTitle: 'Andrey Dementyev — Lead Data Analyst, BI Architect & Mentor',
+        copiedToast: 'Email copied!',
+        nav: {
+          about: 'About',
+          resume: 'Resume',
+          services: 'Services',
+          contact: 'Contact'
+        },
+        sidebar: {
+          name: SITE_CONFIG.names.en,
+          role: 'Lead Data Analyst · BI Architect · Mentor',
+          showContacts: 'Contacts',
+          hideContacts: 'Hide',
+          emailLabel: 'Email',
+          locationLabel: 'Location',
+          locationValue: 'Spain / EU · Remote',
+          scheduleLabel: 'Schedule',
+          scheduleValue: 'Mon–Fri, 8h/day · excl. holidays',
+          languagesLabel: 'Languages'
+        },
+        about: {
+          title: 'About Me',
+          p1: 'Lead Data Analyst, BI Architect, and Data Consultant with 14+ years in IT (including 13+ years in Insurance and Telecom domains). Over 6 years designing enterprise Data Warehouses (Data Vault, Star Schema), analytical & operational Data Marts, and Data Lakes — with 10+ end-to-end projects delivered.',
+          p2: 'Operating as an Autónomo in Spain, I partner with clients across Spain, the EU, and international markets in English, Russian, and Spanish. Alongside B2B consulting, I bring 6+ years of mentoring experience (including 3 years as a Resource Manager) and 3+ years teaching at a commercial school of system analysis.',
+          metric1: 'years in IT & Data',
+          metric2: 'DWH / BI projects delivered',
+          metric3: 'years mentoring & teaching',
+          whatIDo: 'What I Do',
+          card1Title: 'B2B Data & DWH Consulting',
+          card1Desc: 'Data Vault, Star Schema & Data Lake architecture, ETL/ELT design, and POC/ADR/S2T/SRS documentation from presale to UAT.',
+          card2Title: 'BI Analytics & Visualization',
+          card2Desc: 'Power BI, Tableau, and DataLens dashboards, KPI frameworks, data quality governance, and DS dataset preparation.',
+          card3Title: 'System Analysis & Delivery Leadership',
+          card3Desc: 'BPMN/UML modeling, requirements engineering, and agile delivery leadership as Scrum Master and Data Team Lead.',
+          card4Title: 'Mentoring & Data Analytics Training',
+          card4Desc: '1-on-1 mentoring, career transition & senior growth, SQL/DWH/System Analysis coaching, and corporate team onboarding.',
+          testimonialsTitle: 'Testimonials',
+          testimonials: [
+            {
+              initials: 'AK',
+              name: 'Alexey Krylov',
+              role: 'Head of Data Engineering · FinTech (EU)',
+              short: 'Andrey designed our Data Vault DWH architecture and brought structure to S2T specifications. Our team quickly adopted the standards and cut time-to-production for data marts.',
+              full: 'Andrey joined our analytics platform redesign and immediately elevated our engineering quality. He architected a clean Data Vault DWH, authored clear ADR and S2T documentation, and guided UAT sign-off. Thanks to his structured approach, we cut delivery time for new data marts and eliminated reporting discrepancies.'
+            },
+            {
+              initials: 'ER',
+              name: 'Elena Ruiz',
+              role: 'BI Product Owner · Insurance (Spain)',
+              short: 'A rare blend of deep technical mastery and business clarity. The Tableau dashboards and KPI framework he built became our leadership team’s daily compass.',
+              full: 'Working with Andrey was effortless: he deeply understands the insurance domain and translates complex stakeholder needs into crisp technical specs. The data marts and Tableau dashboards he delivered gave our executives full visibility into key KPIs, backed by spotless documentation.'
+            },
+            {
+              initials: 'MS',
+              name: 'Maria Sokolova',
+              role: 'Middle Data Analyst · 1-on-1 Mentee',
+              short: 'In 4 months of mentoring I closed my gaps in DWH modeling, SQL, and system analysis — and landed an offer at an international product company.',
+              full: 'I started mentoring with Andrey to bridge the gap from junior to mid-level data analyst. We covered Star Schema and Data Vault modeling, advanced SQL, and S2T documentation. Andrey explains complex topics clearly and gives honest, actionable feedback. Four months later, I passed my technical interviews and accepted a European offer.'
+            },
+            {
+              initials: 'DV',
+              name: 'Dmitry Volkov',
+              role: 'System & BI Analyst · Course Graduate',
+              short: 'One of the best instructors I have learned from: real enterprise cases, practical artifact templates, and clear frameworks you can apply on day one.',
+              full: 'I took Andrey’s system and BI analysis course and loved its hands-on focus. Instead of abstract theory, we worked through real telecom and banking scenarios, built BPMN diagrams, and designed data flows. I still use his requirements and S2T templates in my daily consulting work.'
+            }
+          ]
+        },
+        resume: {
+          title: 'Resume',
+          expTitle: 'Work Experience',
+          eduTitle: 'Education',
+          eduSchool: 'Samara State Technical University (SamGTU)',
+          eduDegree: 'Faculty of Automation & Information Technologies · Computer Systems, Complexes, Systems & Networks (Higher Education).',
+          stackTitle: 'Technical Stack',
+          stackCat1: 'Languages & Querying',
+          stackCat2: 'Databases & DWH',
+          stackCat3: 'Big Data, Cloud & Orchestration',
+          stackCat4: 'BI & Visualization',
+          stackCat5: 'Architecture & Methodology',
+          experience: [
+            {
+              role: 'Lead BI Analyst / Lead Data Analyst — Lansoft',
+              period: 'Sep 2022 — Present',
+              desc: 'End-to-end delivery from presale to UAT as Data Architect and Lead Data Analyst. Designed Data Vault DWH, analytical & operational data marts, ETL pipelines, and data governance algorithms. Authored POC, VnS, ADR, S2T, and SRS; managed releases, led the data team, handled resource management, onboarding, and mentoring. Stack: Airflow, PostgreSQL, Greenplum, Tableau, Enterprise Architect.'
+            },
+            {
+              role: 'Senior BI Analyst / Senior Data Analyst — EPAM Kazakhstan',
+              period: 'Dec 2021 — Sep 2022',
+              desc: 'Data Lake architecture and client data discovery: User Stories, Data Flow Diagrams, S2T specifications, data cleansing, quality validation, and curated datasets for Data Science teams. Stack: Azure Data Lake Gen2, Azure Data Factory, Azure Databricks, Python, Scala, Terraform, CI/CD.'
+            },
+            {
+              role: 'BI Analyst / Data Analyst — EPAM Systems',
+              period: 'Nov 2019 — Dec 2021',
+              desc: 'Designed Data Vault DWH ER models and Star Schema data marts, ELT workflows, requirements formalization (BRD, SRS, S2T, ADR), datafix algorithms, and team mentoring. Stack: PostgreSQL, Tableau, Enterprise Architect.'
+            },
+            {
+              role: 'System Analyst — EPAM Systems',
+              period: 'Oct 2018 — Nov 2019',
+              desc: 'Requirements engineering and alignment, VnS/BRD/SRS and UI prototypes, BPMN & UML process modeling, UAT leadership, Scrum Master facilitation, and sprint planning. Stack: Oracle, IBM BPM, Jira.'
+            },
+            {
+              role: 'Software Engineer — EPAM Systems',
+              period: 'Jul 2017 — Oct 2018',
+              desc: 'Designed and developed OLTP, backend, and frontend modules, implemented IBM BPM (BPMN) workflows, and advised business analysts on architecture. Stack: Oracle, Delphi, IBM BPM.'
+            },
+            {
+              role: 'Systems Development & Operations Manager / Senior Engineer — MegaFon',
+              period: '2014 — 2017',
+              desc: 'Coordinated end-to-end IT projects from requirements to production rollout, assembled teams, managed delivery quality, executive reporting, and process automation. Stack: Oracle, RabbitMQ, Jira.'
+            },
+            {
+              role: 'Software Engineer — Tariffer, Solidarity Bank, SamGTU',
+              period: '2011 — 2014',
+              desc: 'Developed telecom (MNP) and banking software, modeled business processes, and built MS SQL and Oracle reporting solutions.'
+            }
+          ]
+        },
+        services: {
+          title: 'Services & Formats',
+          filterAll: 'All',
+          filterB2B: 'B2B Consulting',
+          filterMentoring: 'Mentoring',
+          tagB2B: 'B2B Consulting',
+          tagMentoring: 'Mentoring',
+          items: [
+            {
+              cat: 'b2b',
+              title: 'DWH & Data Lake Architecture Audit / Design',
+              desc: 'Enterprise Data Vault & Star Schema modeling, ETL/ELT architecture, audit of existing data pipelines, and clear ADR/S2T documentation.'
+            },
+            {
+              cat: 'b2b',
+              title: 'End-to-End BI & Reporting Setup',
+              desc: 'KPI hierarchy design and automated executive/operational dashboards in Power BI, Tableau, or DataLens tailored to business goals.'
+            },
+            {
+              cat: 'b2b',
+              title: 'Fractional Lead Data Analyst (EU & International)',
+              desc: 'Ongoing B2B consulting partner for startups and SMBs: analytics delivery, data quality oversight, and data team leadership.'
+            },
+            {
+              cat: 'mentoring',
+              title: '1-on-1 Data & System Analysis Mentoring',
+              desc: 'Tailored roadmap for career transition or growth to Middle/Senior Data Analyst, covering SQL, DWH modeling, and BI best practices.'
+            },
+            {
+              cat: 'mentoring',
+              title: 'Mock Interviews & Portfolio Review',
+              desc: 'Targeted preparation for technical interviews in SQL, DWH, and system analysis, plus CV audit and portfolio case structuring.'
+            },
+            {
+              cat: 'mentoring',
+              title: 'Corporate Team Onboarding & Training',
+              desc: 'Hands-on workshops for analytics and product teams, establishing documentation standards, knowledge transfer, and data culture.'
+            }
+          ],
+          formatTitle: 'Collaboration Format',
+          formatDesc: 'Registered Autónomo in Spain (official B2B contracts and invoicing for Spain, the EU, and worldwide). Fully remote collaboration, Mon–Fri 8h/day (excluding official public holidays), working in English, Russian, and Spanish.'
+        },
+        contact: {
+          title: 'Contact',
+          intro: 'Choose your preferred channel below — I respond promptly on business days. Open to B2B consulting projects and 1-on-1 mentoring.',
+          writeEmail: 'Write Email',
+          copyBtn: 'Copy',
+          openTelegram: 'Open Telegram',
+          openWhatsapp: 'Open WhatsApp',
+          detailsTitle: 'Work & Collaboration Details',
+          geoLabel: 'Geography',
+          geoVal: 'Spain, EU & International (Remote)',
+          langLabel: 'Working Languages',
+          langVal: 'English, Russian, Spanish',
+          scheduleLabel: 'Schedule',
+          scheduleVal: 'Monday – Friday, 8 hours/day (excluding public holidays)',
+          legalLabel: 'Legal Status',
+          legalVal: 'Autónomo in Spain · Official B2B contracts & invoices'
+        }
+      },
+
+      es: {
+        metaTitle: 'Andrey Dementyev — Lead Data Analyst, Arquitecto BI y Mentor',
+        copiedToast: '¡Correo copiado!',
+        nav: {
+          about: 'Sobre mí',
+          resume: 'Currículum',
+          services: 'Servicios',
+          contact: 'Contacto'
+        },
+        sidebar: {
+          name: SITE_CONFIG.names.es,
+          role: 'Lead Data Analyst · Arquitecto BI · Mentor',
+          showContacts: 'Contactos',
+          hideContacts: 'Ocultar',
+          emailLabel: 'Correo',
+          locationLabel: 'Ubicación',
+          locationValue: 'España / UE · Remoto',
+          scheduleLabel: 'Horario',
+          scheduleValue: 'Lun–Vie, 8h/día · excl. festivos',
+          languagesLabel: 'Idiomas'
+        },
+        about: {
+          title: 'Sobre mí',
+          p1: 'Lead Data Analyst, Arquitecto BI y Consultor de Datos con más de 14 años de experiencia en TI (más de 13 años en los sectores de Seguros y Telecomunicaciones). Más de 6 años diseñando Data Warehouses empresariales (Data Vault, Star Schema), Data Marts analíticos y operativos, y Data Lakes, con más de 10 proyectos end-to-end entregados.',
+          p2: 'Opero como Autónomo en España trabajando con clientes en España, la UE y el mercado internacional en español, inglés y ruso. Combino la consultoría B2B con la formación: más de 6 años como mentor (incluyendo 3 años como Resource Manager) y más de 3 años impartiendo clases en una escuela comercial de análisis de sistemas.',
+          metric1: 'años en TI y Datos',
+          metric2: 'proyectos DWH / BI entregados',
+          metric3: 'años de mentoría y docencia',
+          whatIDo: 'Qué hago',
+          card1Title: 'Consultoría B2B de Datos y DWH',
+          card1Desc: 'Arquitectura Data Vault, Star Schema y Data Lakes, diseño ETL/ELT y documentación POC/ADR/S2T/SRS desde preventa hasta UAT.',
+          card2Title: 'Analítica BI y Visualización',
+          card2Desc: 'Dashboards en Power BI, Tableau y DataLens, sistemas de KPI, calidad de datos y preparación de datasets para equipos de DS.',
+          card3Title: 'Análisis de Sistemas y Liderazgo',
+          card3Desc: 'Modelado BPMN/UML, ingeniería de requisitos y liderazgo ágil como Scrum Master y Data Team Lead.',
+          card4Title: 'Mentoría y Formación en Datos',
+          card4Desc: 'Mentoría 1 a 1, transición profesional y crecimiento a Senior, coaching en SQL/DWH/Análisis de Sistemas y onboarding corporativo.',
+          testimonialsTitle: 'Testimonios',
+          testimonials: [
+            {
+              initials: 'AK',
+              name: 'Alexey Krylov',
+              role: 'Head of Data Engineering · FinTech (UE)',
+              short: 'Andrey diseñó nuestra arquitectura DWH con Data Vault y ordenó la documentación S2T. El equipo adoptó los estándares rápidamente y redujo el tiempo de entrega.',
+              full: 'Andrey se incorporó al rediseño de nuestra plataforma analítica y elevó de inmediato la calidad técnica. Diseñó un DWH en Data Vault, redactó especificaciones ADR y S2T muy claras y lideró las pruebas UAT. Gracias a su método, redujimos los plazos de entrega y eliminamos discrepancias en los reportes.'
+            },
+            {
+              initials: 'ER',
+              name: 'Elena Ruiz',
+              role: 'BI Product Owner · Seguros (España)',
+              short: 'Una combinación poco común de dominio técnico y visión de negocio. Los dashboards en Tableau y el sistema de KPI son hoy la base para dirección.',
+              full: 'Trabajar con Andrey fue muy fluido: conoce en profundidad el sector asegurador y traduce necesidades complejas de negocio en requisitos técnicos precisos. Los data marts y paneles en Tableau dieron a dirección total visibilidad sobre los KPIs clave, con documentación impecable.'
+            },
+            {
+              initials: 'MS',
+              name: 'Maria Sokolova',
+              role: 'Middle Data Analyst · Mentoría 1 a 1',
+              short: 'En 4 meses de mentoría cubrí mis lagunas en modelado DWH, SQL y análisis de sistemas, logrando una oferta en una empresa internacional de producto.',
+              full: 'Empecé la mentoría con Andrey para dar el salto de Junior a Middle Data Analyst. Trabajamos modelado Star Schema y Data Vault, SQL avanzado y documentación S2T. Andrey explica con mucha claridad y ofrece feedback honesto. Cuatro meses después superé las entrevistas técnicas y recibí una oferta europea.'
+            },
+            {
+              initials: 'DV',
+              name: 'Dmitry Volkov',
+              role: 'System & BI Analyst · Alumno del curso',
+              short: 'Uno de los mejores profesores: casos reales de proyectos enterprise, plantillas prácticas y enfoques claros aplicables desde el primer día.',
+              full: 'Cursé la formación de análisis de sistemas y BI con Andrey y destaco su enfoque práctico. En lugar de teoría abstracta, analizamos casos reales de telecomunicaciones y banca, creamos diagramas BPMN y diseñamos flujos de datos. Sigo usando sus plantillas en mis proyectos actuales.'
+            }
+          ]
+        },
+        resume: {
+          title: 'Currículum',
+          expTitle: 'Experiencia Laboral',
+          eduTitle: 'Educación',
+          eduSchool: 'Universidad Técnica Estatal de Samara (SamGTU)',
+          eduDegree: 'Facultad de Automática y Tecnologías de la Información · Sistemas Informáticos, Complejos y Redes (Grado Universitario).',
+          stackTitle: 'Stack Tecnológico',
+          stackCat1: 'Lenguajes y Consultas',
+          stackCat2: 'Bases de Datos y DWH',
+          stackCat3: 'Big Data, Cloud y Orquestación',
+          stackCat4: 'BI y Visualización',
+          stackCat5: 'Arquitectura y Metodologías',
+          experience: [
+            {
+              role: 'Lead BI Analyst / Lead Data Analyst — Lansoft',
+              period: 'Sep 2022 — Actualidad',
+              desc: 'Participación de preventa a UAT como Arquitecto y Lead Data Analyst. Diseño de DWH (Data Vault), data marts analíticos y operativos, procesos ETL y gobierno de datos. Elaboración de POC, VnS, ADR, S2T y SRS; gestión de entregas, liderazgo del equipo de datos, gestión de recursos, onboarding y mentoría. Stack: Airflow, PostgreSQL, Greenplum, Tableau, Enterprise Architect.'
+            },
+            {
+              role: 'Senior BI Analyst / Senior Data Analyst — EPAM Kazakhstan',
+              period: 'Dic 2021 — Sep 2022',
+              desc: 'Arquitectura de Data Lake y descubrimiento de datos del cliente: User Stories, Data Flow Diagrams, S2T, limpieza, control de calidad y preparación de datasets para Data Science. Stack: Azure Data Lake Gen2, Azure Data Factory, Azure Databricks, Python, Scala, Terraform, CI/CD.'
+            },
+            {
+              role: 'BI Analyst / Data Analyst — EPAM Systems',
+              period: 'Nov 2019 — Dic 2021',
+              desc: 'Diseño de modelos ER para DWH (Data Vault) y data marts (Star Schema), procesos ELT, formalización de requisitos (BRD, SRS, S2T, ADR), algoritmos datafix y mentoría del equipo. Stack: PostgreSQL, Tableau, Enterprise Architect.'
+            },
+            {
+              role: 'System Analyst — EPAM Systems',
+              period: 'Oct 2018 — Nov 2019',
+              desc: 'Ingeniería y validación de requisitos, VnS/BRD/SRS y prototipos UI, modelado de procesos BPMN y UML, liderazgo UAT, rol de Scrum Master y planificación de sprints. Stack: Oracle, IBM BPM, Jira.'
+            },
+            {
+              role: 'Software Engineer — EPAM Systems',
+              period: 'Jul 2017 — Oct 2018',
+              desc: 'Diseño y desarrollo OLTP, backend y frontend, flujos de trabajo en IBM BPM (BPMN) y asesoría de arquitectura a analistas de negocio. Stack: Oracle, Delphi, IBM BPM.'
+            },
+            {
+              role: 'Systems Development & Operations Manager / Senior Engineer — MegaFon',
+              period: '2014 — 2017',
+              desc: 'Coordinación de proyectos de principio a fin, formación de equipos, control de calidad y plazos, reporting ejecutivo y automatización de procesos. Stack: Oracle, RabbitMQ, Jira.'
+            },
+            {
+              role: 'Software Engineer — Tariffer, Solidarity Bank, SamGTU',
+              period: '2011 — 2014',
+              desc: 'Desarrollo de software de telecomunicaciones (MNP) y banca, modelado de procesos de negocio y reporting en MS SQL y Oracle.'
+            }
+          ]
+        },
+        services: {
+          title: 'Servicios y Formatos',
+          filterAll: 'Todos',
+          filterB2B: 'Consultoría B2B',
+          filterMentoring: 'Mentoría',
+          tagB2B: 'Consultoría B2B',
+          tagMentoring: 'Mentoría',
+          items: [
+            {
+              cat: 'b2b',
+              title: 'Auditoría y Diseño de Arquitectura DWH / Data Lake',
+              desc: 'Modelado empresarial Data Vault y Star Schema, arquitectura ETL/ELT, auditoría de flujos actuales y documentación ADR/S2T.'
+            },
+            {
+              cat: 'b2b',
+              title: 'Implementación BI y Reporting Automatizado',
+              desc: 'Diseño de jerarquía de KPIs y paneles ejecutivos/operativos en Power BI, Tableau o DataLens alineados con los objetivos de negocio.'
+            },
+            {
+              cat: 'b2b',
+              title: 'Fractional Lead Data Analyst (UE e Internacional)',
+              desc: 'Colaboración B2B continua para startups y pymes: entrega analítica, calidad de datos y liderazgo técnico del equipo de datos.'
+            },
+            {
+              cat: 'mentoring',
+              title: 'Mentoría 1 a 1 en Datos y Análisis de Sistemas',
+              desc: 'Plan personalizado para transición profesional o crecimiento a Middle/Senior Data Analyst en SQL, modelado DWH y BI.'
+            },
+            {
+              cat: 'mentoring',
+              title: 'Entrevistas Simuladas y Revisión de Portafolio',
+              desc: 'Preparación práctica para entrevistas técnicas de SQL, DWH y análisis de sistemas, además de revisión de CV y casos de portafolio.'
+            },
+            {
+              cat: 'mentoring',
+              title: 'Formación Corporativa y Onboarding de Equipos',
+              desc: 'Talleres prácticos para equipos de analítica y producto, estándares de documentación, transferencia de conocimiento y cultura data-driven.'
+            }
+          ],
+          formatTitle: 'Formato de Colaboración',
+          formatDesc: 'Autónomo dado de alta en España (contratos y facturación B2B oficial para España, la UE y todo el mundo). Formato 100% remoto, horario estándar de lunes a viernes (8 h/día, excluyendo festivos oficiales), en español, inglés y ruso.'
+        },
+        contact: {
+          title: 'Contacto',
+          intro: 'Elige el canal que prefieras: respondo con rapidez en días laborables. Disponible para consultoría B2B y mentoría individual.',
+          writeEmail: 'Enviar correo',
+          copyBtn: 'Copiar',
+          openTelegram: 'Abrir Telegram',
+          openWhatsapp: 'Abrir WhatsApp',
+          detailsTitle: 'Detalles de Colaboración',
+          geoLabel: 'Ubicación',
+          geoVal: 'España, UE e Internacional (Remoto)',
+          langLabel: 'Idiomas de Trabajo',
+          langVal: 'Español, inglés y ruso',
+          scheduleLabel: 'Horario',
+          scheduleVal: 'Lunes a viernes, 8 horas/día (excluyendo festivos oficiales)',
+          legalLabel: 'Estado Fiscal',
+          legalVal: 'Autónomo en España · Contratos y facturas B2B oficiales'
+        }
+      }
+    };
+
+    /**
+     * =========================================================
+     * 3. STATE & RENDERING HELPERS
+     * =========================================================
+     */
+    const SUPPORTED_LANGS = ['ru', 'en', 'es'];
+    let currentLang = 'ru';
+    let activeServiceFilter = 'all';
+
+    function getNestedValue(obj, path) {
+      return path.split('.').reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : null), obj);
+    }
+
+    function detectInitialLanguage() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = (params.get('lang') || '').toLowerCase();
+        if (SUPPORTED_LANGS.includes(urlLang)) return urlLang;
+      } catch (e) {}
+
+      try {
+        const saved = (localStorage.getItem('vcard_lang') || '').toLowerCase();
+        if (SUPPORTED_LANGS.includes(saved)) return saved;
+      } catch (e) {}
+
+      const browserLang = (navigator.language || 'ru').slice(0, 2).toLowerCase();
+      if (SUPPORTED_LANGS.includes(browserLang)) return browserLang;
+
+      return 'ru';
+    }
+
+    function renderTestimonials(dict) {
+      const grid = document.getElementById('testimonialsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      dict.about.testimonials.forEach((item, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'vcard-tile rounded-2xl p-5 text-left hover:border-gold/50 transition group flex flex-col justify-between';
+        card.innerHTML = `
+          <div class="flex items-center gap-3.5 mb-3">
+            <div class="w-11 h-11 rounded-xl bg-onyx border border-gold/30 flex items-center justify-center text-gold font-semibold text-sm shrink-0">
+              ${item.initials}
+            </div>
+            <div class="min-w-0">
+              <h4 class="text-sm font-semibold text-[#fafafa] group-hover:text-gold transition truncate">${item.name}</h4>
+              <p class="text-[11px] text-muted-gray truncate">${item.role}</p>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-light-gray font-body leading-relaxed line-clamp-3">${item.short}</p>
+        `;
+        card.addEventListener('click', () => openTestimonialModal(item));
+        grid.appendChild(card);
+      });
+    }
+
+    function openTestimonialModal(item) {
+      const modal = document.getElementById('testimonialModal');
+      if (!modal) return;
+      document.getElementById('modalAvatar').textContent = item.initials;
+      document.getElementById('modalAuthorName').textContent = item.name;
+      document.getElementById('modalAuthorRole').textContent = item.role;
+      document.getElementById('modalQuote').textContent = item.full;
+      modal.classList.remove('hidden');
+    }
+
+    function closeTestimonialModal() {
+      const modal = document.getElementById('testimonialModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function renderExperience(dict) {
+      const list = document.getElementById('experienceTimeline');
+      if (!list) return;
+      list.innerHTML = '';
+
+      dict.resume.experience.forEach((job) => {
+        const li = document.createElement('li');
+        li.className = 'pl-6 relative';
+        li.innerHTML = `
+          <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-gold ring-4 ring-gold/15"></span>
+          <h4 class="text-sm sm:text-base font-semibold text-[#fafafa]">${job.role}</h4>
+          <p class="text-xs font-medium text-gold mt-0.5">${job.period}</p>
+          <p class="mt-2 text-xs sm:text-sm text-light-gray font-body leading-relaxed">${job.desc}</p>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function renderServices(dict) {
+      const grid = document.getElementById('servicesGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      dict.services.items.forEach((srv) => {
+        const isHidden = activeServiceFilter !== 'all' && srv.cat !== activeServiceFilter;
+        const tagLabel = srv.cat === 'b2b' ? dict.services.tagB2B : dict.services.tagMentoring;
+        const card = document.createElement('div');
+        card.className = `service-card vcard-tile rounded-2xl p-5 flex flex-col justify-between hover:border-gold/40 transition ${isHidden ? 'hidden' : ''}`;
+        card.setAttribute('data-category', srv.cat);
+        card.innerHTML = `
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-gold/10 text-gold text-[11px] font-medium mb-3">${tagLabel}</span>
+            <h3 class="text-base font-semibold text-[#fafafa]">${srv.title}</h3>
+            <p class="mt-2 text-xs sm:text-sm text-light-gray font-body leading-relaxed">${srv.desc}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function applyLanguage(lang) {
+      if (!SUPPORTED_LANGS.includes(lang)) lang = 'ru';
+      currentLang = lang;
+
+      const dict = TRANSLATIONS[lang];
+      document.documentElement.lang = lang;
+      document.title = dict.metaTitle;
+
+      // Update monogram & avatar alt text
+      const monogramEl = document.getElementById('avatarMonogram');
+      if (monogramEl) monogramEl.textContent = SITE_CONFIG.monograms[lang];
+      const avatarImg = document.getElementById('avatarImg');
+      if (avatarImg) avatarImg.alt = SITE_CONFIG.names[lang];
+
+      // Static i18n nodes
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        const val = getNestedValue(dict, key);
+        if (val !== null) el.textContent = val;
+      });
+
+      // Dynamic sections
+      renderTestimonials(dict);
+      renderExperience(dict);
+      renderServices(dict);
+
+      // Active state on language buttons
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-lang-btn') === lang;
+        if (isActive) {
+          btn.classList.add('bg-gold', 'text-obsidian');
+          btn.classList.remove('text-light-gray', 'hover:text-white');
+        } else {
+          btn.classList.remove('bg-gold', 'text-obsidian');
+          btn.classList.add('text-light-gray', 'hover:text-white');
+        }
+      });
+
+      // Mobile sidebar toggle text
+      const toggleBtn = document.getElementById('toggleContactsBtn');
+      if (toggleBtn) {
+        const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+        const span = toggleBtn.querySelector('span');
+        if (span) {
+          span.textContent = expanded ? dict.sidebar.hideContacts : dict.sidebar.showContacts;
+        }
+      }
+
+      try {
+        localStorage.setItem('vcard_lang', lang);
+      } catch (e) {}
+
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('lang', lang);
+        window.history.replaceState({}, '', url.toString());
+      } catch (e) {}
+    }
+
+    function applySiteConfig() {
+      const mailto = `mailto:${SITE_CONFIG.email}`;
+
+      const avatarImg = document.getElementById('avatarImg');
+      if (avatarImg && SITE_CONFIG.avatarPath) avatarImg.src = SITE_CONFIG.avatarPath;
+
+      const setHrefAndText = (id, href, text) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (href) el.href = href;
+        if (text) el.textContent = text;
+      };
+
+      setHrefAndText('sidebarEmailLink', mailto, SITE_CONFIG.email);
+      setHrefAndText('sidebarTelegramLink', SITE_CONFIG.telegramUrl, SITE_CONFIG.telegramHandle);
+      setHrefAndText('sidebarWhatsappLink', SITE_CONFIG.whatsappUrl, SITE_CONFIG.whatsappDisplay);
+
+      setHrefAndText('iconEmail', mailto);
+      setHrefAndText('iconTelegram', SITE_CONFIG.telegramUrl);
+      setHrefAndText('iconWhatsapp', SITE_CONFIG.whatsappUrl);
+
+      setHrefAndText('contactMailtoBtn', mailto);
+      setHrefAndText('contactTelegramBtn', SITE_CONFIG.telegramUrl);
+      setHrefAndText('contactWhatsappBtn', SITE_CONFIG.whatsappUrl);
+
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+      setText('contactEmailDisplay', SITE_CONFIG.email);
+      setText('contactTelegramDisplay', SITE_CONFIG.telegramHandle);
+      setText('contactWhatsappDisplay', SITE_CONFIG.whatsappDisplay);
+    }
+
+    function copyEmailToClipboard() {
+      const textarea = document.createElement('textarea');
+      textarea.value = SITE_CONFIG.email;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(textarea);
+
+      const toast = document.getElementById('toastBanner');
+      if (toast) {
+        toast.textContent = TRANSLATIONS[currentLang].copiedToast;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2200);
+      }
+    }
+
+    /**
+     * =========================================================
+     * 4. INITIALIZATION & EVENT LISTENERS
+     * =========================================================
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      applySiteConfig();
+      applyLanguage(detectInitialLanguage());
+
+      // Language switcher
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyLanguage(btn.getAttribute('data-lang-btn'));
+        });
+      });
+
+      // Navigation tabs
+      const navBtns = document.querySelectorAll('.nav-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      navBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab-btn');
+
+          tabPanels.forEach((panel) => {
+            panel.classList.toggle('active', panel.id === `tab-${target}`);
+          });
+
+          navBtns.forEach((b) => {
+            const active = b.getAttribute('data-tab-btn') === target;
+            if (active) {
+              b.classList.add('text-gold');
+              b.classList.remove('text-light-gray');
+            } else {
+              b.classList.remove('text-gold');
+              b.classList.add('text-light-gray');
+            }
+          });
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Mobile sidebar toggle
+      const toggleBtn = document.getElementById('toggleContactsBtn');
+      const moreInfo = document.getElementById('sidebarMoreInfo');
+      const toggleIcon = document.getElementById('toggleContactsIcon');
+
+      if (toggleBtn && moreInfo) {
+        toggleBtn.addEventListener('click', () => {
+          const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+          const nextState = !isExpanded;
+          toggleBtn.setAttribute('aria-expanded', String(nextState));
+          moreInfo.classList.toggle('hidden', !nextState);
+          if (toggleIcon) {
+            toggleIcon.style.transform = nextState ? 'rotate(180deg)' : 'rotate(0deg)';
+          }
+          const span = toggleBtn.querySelector('span');
+          if (span) {
+            span.textContent = nextState
+              ? TRANSLATIONS[currentLang].sidebar.hideContacts
+              : TRANSLATIONS[currentLang].sidebar.showContacts;
+          }
+        });
+      }
+
+      // Services filter
+      const filterBtns = document.querySelectorAll('.service-filter-btn');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeServiceFilter = btn.getAttribute('data-filter');
+
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            if (active) {
+              b.classList.add('bg-gold', 'text-obsidian');
+              b.classList.remove('bg-onyx', 'border', 'border-jet', 'text-light-gray');
+            } else {
+              b.classList.remove('bg-gold', 'text-obsidian');
+              b.classList.add('bg-onyx', 'border', 'border-jet', 'text-light-gray');
+            }
+          });
+
+          document.querySelectorAll('.service-card').forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            const show = activeServiceFilter === 'all' || cat === activeServiceFilter;
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      // Copy Email buttons
+      document.querySelectorAll('.copy-email-btn').forEach((btn) => {
+        btn.addEventListener('click', copyEmailToClipboard);
+      });
+
+      // Modal close listeners
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modal = document.getElementById('testimonialModal');
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeTestimonialModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeTestimonialModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeTestimonialModal();
+      });
+    });
+  </script>
+</body>
+</html>
